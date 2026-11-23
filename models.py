@@ -11,6 +11,7 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.dialects.postgresql import JSONB
 
 
 class Base(DeclarativeBase):
@@ -94,3 +95,29 @@ class Ticket(Base):
         DateTime(timezone=True),
         nullable=True,
     )
+
+
+    # --------------------------------------------------
+    # AI RESPONSE GENERATION
+    # --------------------------------------------------
+
+    ai_draft: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    rag_status: Mapped[str | None] = mapped_column(
+        String(30),
+        nullable=True,
+    )
+
+    rag_evidence: Mapped[list | None] = mapped_column(
+        JSONB,
+        nullable=True,
+    )
+
+    reviewed_response: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+

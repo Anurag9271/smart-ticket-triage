@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import Ticket
 from ticket_classifier import classify_ticket
+from rag.retriever import FAQRetriever
+from rag.response_generator import SupportResponseGenerator
 
 
 app = FastAPI(
@@ -44,6 +46,12 @@ class TicketStatusUpdate(BaseModel):
         "resolved",
         "closed",
     ]
+
+
+class TicketReviewRequest(BaseModel):
+    action: Literal["approve", "reject"]
+    response: str | None = None
+
 
 
 # --------------------------------------------------
@@ -106,6 +114,50 @@ def list_tickets(
             for ticket in tickets
         ],
     }
+
+
+# --------------------------------------------------
+# GET SINGLE TICKET DETAILS
+# --------------------------------------------------
+
+@app.get("/tickets/{ticket_id}")
+def get_ticket(
+    ticket_id: int,
+    db: Session = Depends(get_db),
+):
+    # 1. Find the requested ticket.
+    ticket = db.get(Ticket, ticket_id)
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found.",
+        )
+
+    # 2. Return complete ticket information.
+    return {
+        "id": ticket.id,
+        "email": ticket.email,
+        "category": ticket.category,
+        "urgency": ticket.urgency,
+        "sentiment": ticket.sentiment,
+
+        # AI-generated response information
+        "rag_status": ticket.rag_status,
+        "ai_draft": ticket.ai_draft,
+        "rag_evidence": ticket.rag_evidence,
+
+        # Human review information
+        "review_status": ticket.review_status,
+        "reviewed_response": ticket.reviewed_response,
+
+        # Ticket lifecycle information
+        "status": ticket.status,
+        "created_at": ticket.created_at,
+        "updated_at": ticket.updated_at,
+        "resolved_at": ticket.resolved_at,
+    }
+
 
 
 # --------------------------------------------------
@@ -272,3 +324,154 @@ def update_ticket_status(
         "updated_at": ticket.updated_at,
         "resolved_at": ticket.resolved_at,
     }
+
+
+
+# --------------------------------------------------
+# GENERATE AND SAVE AI RESPONSE DRAFT
+# --------------------------------------------------
+
+@app.post("/tickets/{ticket_id}/generate-draft")
+def generate_ticket_draft(
+    ticket_id: int,
+    db: Session = Depends(get_db),
+):
+    # 1. Find the ticket.
+    ticket = db.get(Ticket, ticket_id)
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found.",
+        )
+
+    # 2. Prevent overwriting a reviewed response.
+    if ticket.review_status in ("approved", "rejected"):
+        raise HTTPException(
+            status_code=409,
+            detail="This ticket has already been reviewed.",
+        )
+
+    # 3. Retrieve FAQ evidence and generate a draft.
+    try:
+        retriever = FAQRetriever()
+
+        retrieval_results = retriever.retrieve(
+            query=ticket.email,
+            top_k=3,
+        )
+
+        generator = SupportResponseGenerator()
+
+        response = generator.generate(
+            ticket=ticket.email,
+            retrieval_results=retrieval_results,
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="AI response generation is temporarily unavailable.",
+        )
+
+    # 4. Save the AI result to PostgreSQL.
+    try:
+        ticket.ai_draft = response["draft"]
+        ticket.rag_status = response["status"]
+        ticket.rag_evidence = response["evidence"]
+
+        db.commit()
+        db.refresh(ticket)
+
+    except SQLAlchemyError:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to save the AI response.",
+        )
+
+    # 5. Return the saved result.
+    return {
+        "ticket_id": ticket.id,
+        "category": ticket.category,
+        "urgency": ticket.urgency,
+        "rag_status": ticket.rag_status,
+        "draft": ticket.ai_draft,
+        "reason": response["reason"],
+        "evidence": ticket.rag_evidence,
+        "review_status": ticket.review_status,
+    }
+
+
+# --------------------------------------------------
+# SUPPORT AGENT REVIEW
+# --------------------------------------------------
+
+@app.patch("/tickets/{ticket_id}/review")
+def review_ticket(
+    ticket_id: int,
+    review: TicketReviewRequest,
+    db: Session = Depends(get_db),
+):
+    ticket = db.get(Ticket, ticket_id)
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found.",
+        )
+
+    if ticket.review_status != "pending":
+        raise HTTPException(
+            status_code=409,
+            detail="This ticket has already been reviewed.",
+        )
+
+    if review.action == "approve":
+        if ticket.rag_status != "draft_generated" or not ticket.ai_draft:
+            raise HTTPException(
+                status_code=409,
+                detail="No AI draft is available for approval.",
+            )
+
+        # An agent may approve the original draft
+        # or provide an edited version.
+        final_response = (
+            review.response.strip()
+            if review.response is not None
+            else ticket.ai_draft
+        )
+
+        if not final_response:
+            raise HTTPException(
+                status_code=422,
+                detail="Approved response cannot be empty.",
+            )
+
+        ticket.review_status = "approved"
+        ticket.reviewed_response = final_response
+
+    else:
+        ticket.review_status = "rejected"
+        ticket.reviewed_response = None
+
+    try:
+        db.commit()
+        db.refresh(ticket)
+
+    except SQLAlchemyError:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to save ticket review.",
+        )
+
+    return {
+        "ticket_id": ticket.id,
+        "review_status": ticket.review_status,
+        "rag_status": ticket.rag_status,
+        "reviewed_response": ticket.reviewed_response,
+        "status": ticket.status,
+    }
+
+

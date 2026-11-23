@@ -1,8 +1,8 @@
 
 from sqlalchemy import inspect
-
 from database import engine
 from models import Ticket
+
 
 
 def test_tickets_table_matches_model():
@@ -10,22 +10,18 @@ def test_tickets_table_matches_model():
 
     assert inspector.has_table("tickets")
 
-    columns = {
+    # Get the actual PostgreSQL table columns.
+    database_columns = {
         column["name"]
         for column in inspector.get_columns("tickets")
     }
 
-    assert columns == {
-        "id",
-        "email",
-        "category",
-        "urgency",
-        "sentiment",
-        "review_status",
-        "status",
-        "created_at",
-        "updated_at",
-        "resolved_at",
+    # Get the columns defined in the SQLAlchemy model.
+    model_columns = {
+        column.name
+        for column in Ticket.__table__.columns
     }
 
-    assert Ticket.__tablename__ == "tickets"
+    # The database schema must match the model.
+    assert database_columns == model_columns
+
