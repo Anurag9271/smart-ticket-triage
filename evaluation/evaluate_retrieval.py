@@ -13,6 +13,7 @@ from evaluation.metrics import (
 
 DATASET_PATH = Path("evaluation/datasets/retrieval_eval.json")
 TOP_K = 3
+MAX_DISTANCE = 0.45
 
 
 def normalize_faq_id(metadata: dict) -> str:
@@ -38,6 +39,13 @@ def evaluate_retrieval():
     evaluated_queries = 0
     hit_at_1_scores = []
     hit_at_3_scores = []
+    accepted_chunks = 0
+    relevant_accepted_chunks = 0
+    irrelevant_accepted_chunks = 0
+    relevant_rejected_chunks = 0
+
+    unanswerable_queries = 0
+    unanswerable_with_accepted_evidence = 0
 
     # Step 3: Evaluate each customer query
     for record in dataset:
@@ -57,6 +65,38 @@ def evaluate_retrieval():
             normalize_faq_id(metadata)
             for metadata in metadata_list
         ]
+
+        distances = results["distances"][0]
+        expected_set = set(expected_ids)
+
+        accepted_ids = [
+            faq_id
+            for faq_id, distance in zip(retrieved_ids, distances)
+            if distance <= MAX_DISTANCE
+        ]
+
+        accepted_chunks += len(accepted_ids)
+
+        relevant_accepted_chunks += sum(
+            faq_id in expected_set
+            for faq_id in accepted_ids
+        )
+
+        irrelevant_accepted_chunks += sum(
+            faq_id not in expected_set
+            for faq_id in accepted_ids
+        )
+
+        relevant_rejected_chunks += sum(
+            faq_id in expected_set and distance > MAX_DISTANCE
+            for faq_id, distance in zip(retrieved_ids, distances)
+        )
+
+        if not record["answerable"]:
+            unanswerable_queries += 1
+
+            if accepted_ids:
+                unanswerable_with_accepted_evidence += 1
 
         if record["answerable"]:
             hit_at_1_scores.append(
@@ -127,6 +167,24 @@ def evaluate_retrieval():
         print(f"Expected: {failure['expected']}")
         print(f"Retrieved: {failure['retrieved']}")
         print(f"Recall: {failure['recall']:.4f}")
+
+    print("\n========== EVIDENCE FILTERING ==========")
+
+    print(f"Distance threshold: {MAX_DISTANCE}")
+    print(f"Accepted chunks: {accepted_chunks}")
+    print(f"Relevant accepted: {relevant_accepted_chunks}")
+    print(f"Irrelevant accepted: {irrelevant_accepted_chunks}")
+    print(f"Relevant rejected: {relevant_rejected_chunks}")
+
+    if accepted_chunks:
+        precision = relevant_accepted_chunks / accepted_chunks
+        print(f"Accepted evidence precision: {precision:.4f}")
+
+    print(f"\nUnanswerable queries: {unanswerable_queries}")
+    print(
+        "Unanswerable queries with accepted evidence: "
+        f"{unanswerable_with_accepted_evidence}"
+    )
 
 
 if __name__ == "__main__":

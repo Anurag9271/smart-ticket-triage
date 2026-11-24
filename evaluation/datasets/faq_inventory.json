@@ -1,0 +1,842 @@
+[
+  {
+    "faq_id": "account_faq.md_1",
+    "category": "account",
+    "faq_number": 1,
+    "question": "How can I reset my password?",
+    "content": "Question: How can I reset my password?\n\nAnswer: Customers can select Forgot Password on the login page and enter their registered email address. A password reset link will be sent if the account exists. Customers should follow the instructions in the email and create a new password. If the email does not arrive, they should check spam or junk folders."
+  },
+  {
+    "faq_id": "account_faq.md_2",
+    "category": "account",
+    "faq_number": 2,
+    "question": "How can I change my registered email address?",
+    "content": "Question: How can I change my registered email address?\n\nAnswer: Customers should open Account Settings → Profile → Email Address. For security, changing the email address requires verification of the new address and confirmation of account ownership. If the customer cannot access the existing account, support must verify the customer's identity before assisting."
+  },
+  {
+    "faq_id": "account_faq.md_3",
+    "category": "account",
+    "faq_number": 3,
+    "question": "Why is my account locked?",
+    "content": "Question: Why is my account locked?\n\nAnswer: An account may be temporarily locked after multiple unsuccessful login attempts or suspicious activity. Customers should wait for the temporary restriction to expire or use the password reset process. If the account remains locked, support should review the account and verify ownership before restoring access."
+  },
+  {
+    "faq_id": "account_faq.md_4",
+    "category": "account",
+    "faq_number": 4,
+    "question": "How do I enable two-factor authentication (2FA)?",
+    "content": "Question: How do I enable two-factor authentication (2FA)?\n\nAnswer: Customers can open Account Settings → Security → Two-Factor Authentication and follow the setup instructions. They should save any recovery codes securely. If they lose access to their authentication device, support must verify account ownership before helping restore access."
+  },
+  {
+    "faq_id": "account_faq.md_5",
+    "category": "account",
+    "faq_number": 5,
+    "question": "How can I update my profile information?",
+    "content": "Question: How can I update my profile information?\n\nAnswer: Customers can navigate to Account Settings → Profile and update supported profile fields such as display name and phone number. They should save the changes and verify that the updated information appears in their account."
+  },
+  {
+    "faq_id": "account_faq.md_6",
+    "category": "account",
+    "faq_number": 6,
+    "question": "I did not receive the account verification email. What should I do?",
+    "content": "Question: I did not receive the account verification email. What should I do?\n\nAnswer: Customers should check their spam or junk folder and confirm that the registered email address is correct. They can request another verification email from the account verification screen. If verification still fails, support can investigate using the registered email address and account details."
+  },
+  {
+    "faq_id": "account_faq.md_7",
+    "category": "account",
+    "faq_number": 7,
+    "question": "Why am I unable to log in to my NovaDesk account?",
+    "content": "Question: Why am I unable to log in to my NovaDesk account?\n\nAnswer: Login problems may occur because of an incorrect email address, an incorrect password, an unverified account, or a temporary account restriction.\n\nCustomers should confirm that they are using their registered email address and check their login credentials.\n\nIf they have forgotten their password, they can use the Forgot Password option on the login page.\n\nIf the account is locked, customers should follow the guidance in FAQ 3.\n\nIf the issue continues, customers should contact support with the error message and approximate time of the failed login attempt.\n\nCustomers should never share their password with support."
+  },
+  {
+    "faq_id": "account_faq.md_8",
+    "category": "account",
+    "faq_number": 8,
+    "question": "How can I change my account password while logged in?",
+    "content": "Question: How can I change my account password while logged in?\n\nAnswer: Customers can open Account Settings → Security → Change Password.\n\nThey should enter their current password, create a new password, and confirm the change.\n\nThe new password should be unique and difficult to guess.\n\nIf customers do not remember their current password, they should use the password reset process described in FAQ 1.\n\nAfter changing the password, customers should review their account security settings."
+  },
+  {
+    "faq_id": "account_faq.md_9",
+    "category": "account",
+    "faq_number": 9,
+    "question": "What should I do if I lose my two-factor authentication recovery codes?",
+    "content": "Question: What should I do if I lose my two-factor authentication recovery codes?\n\nAnswer: Customers who lose their recovery codes should first check whether they can still access their registered authentication device.\n\nIf they can sign in, they should open Account Settings → Security → Two-Factor Authentication and review the available recovery-code management options.\n\nIf they cannot access their authentication device or recovery codes, they should contact NovaDesk support.\n\nSupport must verify account ownership before assisting with authentication recovery.\n\nCustomers should never send authentication codes or passwords through support tickets."
+  },
+  {
+    "faq_id": "account_faq.md_10",
+    "category": "account",
+    "faq_number": 10,
+    "question": "What should I do if I notice suspicious activity on my account?",
+    "content": "Question: What should I do if I notice suspicious activity on my account?\n\nAnswer: Customers who notice unfamiliar login activity or unexpected account changes should secure their account immediately.\n\nIf they can still sign in, they should change their password and review their two-factor authentication settings.\n\nThey should also review any available active sessions and sign out of unfamiliar devices.\n\nCustomers who cannot access their account should contact NovaDesk support.\n\nSupport should verify ownership and investigate the reported activity before restoring or modifying account access."
+  },
+  {
+    "faq_id": "account_faq.md_11",
+    "category": "account",
+    "faq_number": 11,
+    "question": "How can I sign out or log out of my NovaDesk account on other devices?",
+    "content": "Question: How can I sign out or log out of my NovaDesk account on other devices?\n\nAnswer: Under the NovaDesk demo policy, customers can manage their active login sessions from Account Settings → Security → Active Sessions.\n\nTo log out of another device, customers should open Active Sessions, locate the device or session, and select Sign Out.\n\nThis option can be used to sign out of an old device, remove an unfamiliar login session, or log out of a device that is no longer being used.\n\nCustomers who want to log out of all other devices should review the available active sessions and sign out of each unwanted session.\n\nIf a customer cannot remove an unfamiliar session or believes someone else is accessing their account, they should change their password, review two-factor authentication settings, and contact NovaDesk support.\n\nCustomers should never share passwords or authentication codes with support."
+  },
+  {
+    "faq_id": "account_faq.md_12",
+    "category": "account",
+    "faq_number": 12,
+    "question": "Can I access my NovaDesk account from multiple devices?",
+    "content": "Question: Can I access my NovaDesk account from multiple devices?\n\nAnswer: Under the NovaDesk demo policy, customers may sign in to their account from multiple supported devices.\n\nThey should use secure devices and avoid sharing their login credentials.\n\nCustomers using shared or public computers should sign out after completing their work.\n\nIf they notice unfamiliar sessions, they should review the account security settings and contact support if necessary.\n\nThe exact number of simultaneous sessions is not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "account_faq.md_13",
+    "category": "account",
+    "faq_number": 13,
+    "question": "How can I recover my account if I no longer have access to my registered email?",
+    "content": "Question: How can I recover my account if I no longer have access to my registered email?\n\nAnswer: Customers who cannot access their registered email address should contact NovaDesk support for account recovery assistance.\n\nThey should explain that they no longer have access to the registered email and provide the account details requested through the official recovery process.\n\nSupport must verify account ownership before making changes to the registered email address or restoring access.\n\nFor security reasons, account recovery cannot be guaranteed if ownership cannot be verified.\n\nCustomers should not share passwords, authentication codes, or recovery codes with support."
+  },
+  {
+    "faq_id": "account_faq.md_14",
+    "category": "account",
+    "faq_number": 14,
+    "question": "Will NovaDesk notify me about important account security changes?",
+    "content": "Question: Will NovaDesk notify me about important account security changes?\n\nAnswer: Under the NovaDesk demo policy, NovaDesk may send security notifications to the registered email address when important account changes occur.\n\nThese notifications may relate to password changes, email-address updates, or other security-sensitive actions.\n\nCustomers who receive a notification about an action they did not perform should review their account security immediately.\n\nThey should change their password if they still have access and contact support to report the suspicious activity.\n\nReceiving a security notification does not necessarily mean that an account has been compromised."
+  },
+  {
+    "faq_id": "account_faq.md_15",
+    "category": "account",
+    "faq_number": 15,
+    "question": "Can I temporarily deactivate my NovaDesk account?",
+    "content": "Question: Can I temporarily deactivate my NovaDesk account?\n\nAnswer: NovaDesk's demo knowledge base does not define a self-service temporary account-deactivation feature.\n\nCustomers who want to stop using the service temporarily should review their subscription status and available account settings.\n\nCanceling a paid subscription is different from deactivating or deleting an account.\n\nCustomers can contact support to discuss available account-management options.\n\nSupport should not promise temporary deactivation unless the feature is confirmed to be available."
+  },
+  {
+    "faq_id": "account_faq.md_16",
+    "category": "account",
+    "faq_number": 16,
+    "question": "How can I request permanent deletion of my NovaDesk account?",
+    "content": "Question: How can I request permanent deletion of my NovaDesk account?\n\nAnswer: Customers who want to permanently delete their NovaDesk account should submit an account-deletion request through official support.\n\nSupport must verify account ownership before processing the request.\n\nCustomers should review any active subscriptions and consider exporting important account information before requesting deletion.\n\nAccount deletion may be irreversible, and certain records may need to be retained where legally required.\n\nThe exact deletion processing time is not specified in this demo knowledge base.\n\nSupport should explain the applicable process before confirming that deletion has been completed."
+  },
+  {
+    "faq_id": "account_faq.md_17",
+    "category": "account",
+    "faq_number": 17,
+    "question": "How does NovaDesk protect customer account information?",
+    "content": "Question: How does NovaDesk protect customer account information?\n\nAnswer: Under the NovaDesk demo policy, account access is protected through password-based authentication and optional two-factor authentication.\n\nSensitive account changes may require additional verification.\n\nCustomers are responsible for protecting their passwords, authentication devices, and recovery codes.\n\nNovaDesk support must not request account passwords or authentication codes through ordinary support tickets.\n\nThe specific encryption standards, security certifications, and data-retention periods are not defined in this demo knowledge base.\n\nQuestions requiring those details should be escalated rather than answered with unsupported claims."
+  },
+  {
+    "faq_id": "account_faq.md_18",
+    "category": "account",
+    "faq_number": 18,
+    "question": "Can I transfer my NovaDesk account to another person?",
+    "content": "Question: Can I transfer my NovaDesk account to another person?\n\nAnswer: NovaDesk's demo knowledge base does not define a standard account-ownership transfer process.\n\nCustomers should not share their passwords or authentication credentials to transfer access.\n\nCustomers who need to change account ownership or administrative responsibility should contact support.\n\nSupport must review the request and verify the relevant account ownership before making any changes.\n\nAccount transfers should not be promised unless an approved process is available."
+  },
+  {
+    "faq_id": "account_faq.md_19",
+    "category": "account",
+    "faq_number": 19,
+    "question": "What should I do if my account email or password was changed without my permission?",
+    "content": "Question: What should I do if my account email or password was changed without my permission?\n\nAnswer: Customers who receive an unexpected email-address or password-change notification should treat it as a potential security issue.\n\nIf they can still access their account, they should change their password, review two-factor authentication settings, and sign out of unfamiliar sessions.\n\nIf they cannot access their account, they should contact NovaDesk support through an official support channel.\n\nSupport must verify account ownership before restoring access or changing account credentials.\n\nCustomers should not share passwords, verification codes, or recovery codes in support messages."
+  },
+  {
+    "faq_id": "account_faq.md_20",
+    "category": "account",
+    "faq_number": 20,
+    "question": "How can I escalate an unresolved account security issue?",
+    "content": "Question: How can I escalate an unresolved account security issue?\n\nAnswer: Customers can request additional assistance when an account security problem remains unresolved.\n\nThey should provide their existing support ticket reference, a description of the issue, and any relevant error messages.\n\nThey should not include passwords, authentication codes, or recovery codes.\n\nSupport can route the issue to an appropriate security specialist for further investigation.\n\nIssues involving suspected unauthorized access should receive priority review according to the support team's escalation procedures.\n\nEscalation does not guarantee immediate account recovery or a specific resolution time."
+  },
+  {
+    "faq_id": "billing_faq.md_1",
+    "category": "billing",
+    "faq_number": 1,
+    "question": "Why was I charged twice for my subscription?",
+    "content": "Question: Why was I charged twice for my subscription?\n\nAnswer: Duplicate charges may occur because of payment retries, pending bank authorizations, or multiple payment attempts. Customers should first verify whether both transactions are completed or whether one is still pending. If both charges are completed, the customer should contact support with the transaction dates and payment references. Support agents can verify the transactions and initiate a refund investigation."
+  },
+  {
+    "faq_id": "billing_faq.md_2",
+    "category": "billing",
+    "faq_number": 2,
+    "question": "How long does a refund take?",
+    "content": "Question: How long does a refund take?\n\nAnswer: Under the NovaDesk demo policy, approved refunds are initiated within 3 business days. After initiation, the bank or payment provider may require an additional 5–10 business days to reflect the refund in the customer's account. The exact time may vary depending on the payment method and provider."
+  },
+  {
+    "faq_id": "billing_faq.md_3",
+    "category": "billing",
+    "faq_number": 3,
+    "question": "How can I download my subscription invoice?",
+    "content": "Question: How can I download my subscription invoice?\n\nAnswer: Customers can download invoices from the Billing section of their account dashboard. They should select the relevant billing period and choose Download Invoice. If an invoice is missing, customers can contact support with the billing period and registered email address."
+  },
+  {
+    "faq_id": "billing_faq.md_4",
+    "category": "billing",
+    "faq_number": 4,
+    "question": "What subscription plans are available?",
+    "content": "Question: What subscription plans are available?\n\nAnswer: NovaDesk provides three demo subscription plans:\n\n- **Basic:** Core application features for individual users.\n- **Professional:** Advanced reporting and additional productivity features.\n- **Enterprise:** Team-oriented features and administrative controls.\n\nCustomers can review their current subscription and plan details from the Billing section. The exact pricing is not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "billing_faq.md_5",
+    "category": "billing",
+    "faq_number": 5,
+    "question": "How can I cancel my subscription?",
+    "content": "Question: How can I cancel my subscription?\n\nAnswer: Customers can navigate to Account Settings → Billing → Manage Subscription and select Cancel Subscription. The cancellation confirmation should be reviewed before submitting. Under the demo policy, cancellation stops the next renewal; access remains available until the current paid period ends."
+  },
+  {
+    "faq_id": "billing_faq.md_6",
+    "category": "billing",
+    "faq_number": 6,
+    "question": "Why did my payment fail?",
+    "content": "Question: Why did my payment fail?\n\nAnswer: Payments may fail because of insufficient funds, expired cards, incorrect payment details, bank restrictions, or payment-provider issues. Customers should verify their payment details and contact their bank if necessary. If the issue continues, support can investigate the payment failure using the transaction reference and approximate payment time."
+  },
+  {
+    "faq_id": "billing_faq.md_7",
+    "category": "billing",
+    "faq_number": 7,
+    "question": "How can I update my payment method?",
+    "content": "Question: How can I update my payment method?\n\nAnswer: Customers can manage their payment details by signing in to NovaDesk and opening Account Settings → Billing → Payment Methods.\n\nSelect the existing payment method, choose Update Payment Method, enter the new payment details, and save the changes.\n\nCustomers should verify that the updated payment method appears in their billing settings.\n\nUpdating payment details does not automatically confirm that a previously failed payment has been collected. If an outstanding payment remains, customers should check their billing status or contact support."
+  },
+  {
+    "faq_id": "billing_faq.md_8",
+    "category": "billing",
+    "faq_number": 8,
+    "question": "Which payment methods does NovaDesk accept?",
+    "content": "Question: Which payment methods does NovaDesk accept?\n\nAnswer: Under the NovaDesk demo policy, customers can pay using supported debit cards and credit cards.\n\nThe payment options available to a customer are displayed during checkout or in the Billing section.\n\nAvailability may vary depending on the payment provider and the customer's region.\n\nNovaDesk does not guarantee support for bank transfers, digital wallets, or other payment methods unless those options are explicitly displayed during checkout."
+  },
+  {
+    "faq_id": "billing_faq.md_9",
+    "category": "billing",
+    "faq_number": 9,
+    "question": "Will NovaDesk automatically retry a failed payment?",
+    "content": "Question: Will NovaDesk automatically retry a failed payment?\n\nAnswer: Under the NovaDesk demo policy, a failed subscription payment may be retried automatically by the payment provider.\n\nCustomers should review their Billing section for the current payment status before attempting another manual payment.\n\nIf the payment remains unsuccessful, customers should update their payment method or contact support.\n\nCustomers should avoid making repeated payments without checking their transaction history, because multiple attempts may create pending authorizations."
+  },
+  {
+    "faq_id": "billing_faq.md_10",
+    "category": "billing",
+    "faq_number": 10,
+    "question": "How can I update my billing information?",
+    "content": "Question: How can I update my billing information?\n\nAnswer: Customers can update their billing information by opening Account Settings → Billing → Billing Details.\n\nThey can review and update supported fields such as billing name, billing address, and contact information.\n\nAfter saving changes, customers should verify that the new information appears correctly.\n\nChanges to billing information may not automatically modify invoices that were already issued. Customers who require corrections to an existing invoice should contact support."
+  },
+  {
+    "faq_id": "billing_faq.md_11",
+    "category": "billing",
+    "faq_number": 11,
+    "question": "How can I upgrade my subscription plan?",
+    "content": "Question: How can I upgrade my subscription plan?\n\nAnswer: Customers can open Account Settings → Billing → Manage Subscription to review available plans.\n\nThey can select a higher subscription plan and review the displayed pricing and effective date before confirming the change.\n\nThe exact upgrade charges and billing adjustments depend on the information shown during confirmation.\n\nCustomers should not assume that an upgrade takes effect immediately unless the confirmation explicitly states this."
+  },
+  {
+    "faq_id": "billing_faq.md_12",
+    "category": "billing",
+    "faq_number": 12,
+    "question": "Can I downgrade my subscription plan?",
+    "content": "Question: Can I downgrade my subscription plan?\n\nAnswer: Customers can request a downgrade from Account Settings → Billing → Manage Subscription.\n\nThey should select an available lower-tier plan and review the displayed effective date before confirming.\n\nDowngrading may reduce access to features included in the current subscription.\n\nCustomers should review any feature limitations and billing changes before completing the downgrade."
+  },
+  {
+    "faq_id": "billing_faq.md_13",
+    "category": "billing",
+    "faq_number": 13,
+    "question": "Does my NovaDesk subscription renew automatically?",
+    "content": "Question: Does my NovaDesk subscription renew automatically?\n\nAnswer: Under the NovaDesk demo policy, active paid subscriptions renew automatically unless they are canceled before the next renewal.\n\nCustomers can review their renewal information in Account Settings → Billing → Manage Subscription.\n\nTo stop future renewals, customers should follow the cancellation procedure described in FAQ 5.\n\nCanceling a subscription prevents the next renewal but does not immediately remove access during the current paid period."
+  },
+  {
+    "faq_id": "billing_faq.md_14",
+    "category": "billing",
+    "faq_number": 14,
+    "question": "What is the difference between Basic, Professional, and Enterprise plans?",
+    "content": "Question: What is the difference between Basic, Professional, and Enterprise plans?\n\nAnswer: NovaDesk offers three demo subscription tiers:\n\n- Basic: Core application features intended for individual users.\n- Professional: Advanced reporting and additional productivity features.\n- Enterprise: Team-oriented features and administrative controls.\n\nCustomers should review the available plan details in the Billing section before selecting a subscription.\n\nExact pricing, user limits, and feature-by-feature comparisons are not defined in this demo knowledge base.\n\nFor specific Enterprise requirements, customers should contact support for further assistance."
+  },
+  {
+    "faq_id": "billing_faq.md_15",
+    "category": "billing",
+    "faq_number": 15,
+    "question": "Does NovaDesk offer annual subscription discounts?",
+    "content": "Question: Does NovaDesk offer annual subscription discounts?\n\nAnswer: NovaDesk's demo knowledge base does not define a guaranteed annual subscription discount.\n\nCustomers should review the available billing options and any displayed promotional offers in their account.\n\nIf annual billing or a discount is not shown, customers should not assume that it is available.\n\nSupport can clarify current plan options, but agents should not promise a discount that is not documented."
+  },
+  {
+    "faq_id": "billing_faq.md_16",
+    "category": "billing",
+    "faq_number": 16,
+    "question": "Why was I charged after canceling my subscription?",
+    "content": "Question: Why was I charged after canceling my subscription?\n\nAnswer: Customers should first check the cancellation confirmation date and the subscription renewal date.\n\nA charge may relate to a renewal that was processed before the cancellation became effective, or it may be a pending bank authorization.\n\nUnder the NovaDesk demo policy, cancellation stops the next renewal and access continues until the current paid period ends.\n\nIf a completed charge appears inconsistent with the cancellation confirmation, customers should contact support with the cancellation date, transaction date, and payment reference.\n\nSupport should investigate before confirming whether a refund is applicable."
+  },
+  {
+    "faq_id": "billing_faq.md_17",
+    "category": "billing",
+    "faq_number": 17,
+    "question": "What should I do if my refund has not arrived?",
+    "content": "Question: What should I do if my refund has not arrived?\n\nAnswer: Customers should first verify whether their refund has been approved and initiated.\n\nUnder the NovaDesk demo policy, approved refunds are initiated within 3 business days. Banks and payment providers may require an additional 5–10 business days to reflect the amount.\n\nIf the expected processing period has passed, customers should contact support with the original transaction reference and any available refund confirmation.\n\nSupport can investigate the refund status and determine whether further follow-up with the payment provider is required."
+  },
+  {
+    "faq_id": "billing_faq.md_18",
+    "category": "billing",
+    "faq_number": 18,
+    "question": "Can I request a corrected invoice?",
+    "content": "Question: Can I request a corrected invoice?\n\nAnswer: Customers who notice incorrect billing information on an issued invoice can contact NovaDesk support.\n\nThey should provide the invoice number, billing period, and a description of the information requiring correction.\n\nSupport will review whether a corrected invoice can be issued under the applicable billing and payment-provider requirements.\n\nCustomers should not modify invoice documents themselves."
+  },
+  {
+    "faq_id": "billing_faq.md_19",
+    "category": "billing",
+    "faq_number": 19,
+    "question": "What should I do if I do not recognize a NovaDesk charge?",
+    "content": "Question: What should I do if I do not recognize a NovaDesk charge?\n\nAnswer: Customers should check whether the charge relates to an existing subscription, another account they manage, or a pending payment authorization.\n\nIf the charge remains unrecognized, they should contact NovaDesk support with the transaction date, amount, and payment reference.\n\nCustomers should not share full card numbers, passwords, or other sensitive authentication information in support tickets.\n\nSupport should investigate the transaction before determining whether it is legitimate.\n\nIf customers suspect unauthorized card activity, they should also contact their bank or payment provider promptly."
+  },
+  {
+    "faq_id": "billing_faq.md_20",
+    "category": "billing",
+    "faq_number": 20,
+    "question": "How can I escalate an unresolved billing issue?",
+    "content": "Question: How can I escalate an unresolved billing issue?\n\nAnswer: Customers can request further review when a billing issue remains unresolved after initial troubleshooting.\n\nThey should provide their existing support ticket reference, a short description of the issue, and any relevant transaction or invoice references.\n\nThe support team can review the previous investigation and route the case to the appropriate billing specialist.\n\nEscalation does not guarantee an immediate refund or a specific resolution.\n\nCustomers should avoid submitting duplicate tickets for the same issue unless instructed by support."
+  },
+  {
+    "faq_id": "integrations_faq.md_1",
+    "category": "integrations",
+    "faq_number": 1,
+    "question": "Does NovaDesk support third-party integrations?",
+    "content": "Question: Does NovaDesk support third-party integrations?\n\nAnswer: NovaDesk may support integrations with external services through enabled integration features.\n\nCustomers should open Workspace Settings and check whether an Integrations section is available.\n\nAvailable integrations depend on the configured product capabilities, subscription plan, and workspace permissions.\n\nThe list of supported third-party services is not defined in this demo knowledge base.\n\nSupport should verify compatibility before confirming that a specific integration is available."
+  },
+  {
+    "faq_id": "integrations_faq.md_2",
+    "category": "integrations",
+    "faq_number": 2,
+    "question": "How can I connect an external application to NovaDesk?",
+    "content": "Question: How can I connect an external application to NovaDesk?\n\nAnswer: Customers with the required permissions should open Workspace Settings and review the Integrations section.\n\nIf the requested application is supported, they can follow the displayed connection or authorization instructions.\n\nSome integrations may require authentication with the external service.\n\nCustomers should review the permissions requested during authorization.\n\nIf the application is not listed, support should verify whether the integration is supported."
+  },
+  {
+    "faq_id": "integrations_faq.md_3",
+    "category": "integrations",
+    "faq_number": 3,
+    "question": "Does NovaDesk provide an API?",
+    "content": "Question: Does NovaDesk provide an API?\n\nAnswer: NovaDesk's demo integration model includes a conceptual API for connecting external applications.\n\nAPI availability may depend on account configuration, subscription eligibility, and administrative permissions.\n\nCustomers should contact support to confirm whether API access is enabled for their workspace.\n\nProduction API endpoints and official developer documentation are not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "integrations_faq.md_4",
+    "category": "integrations",
+    "faq_number": 4,
+    "question": "How can I obtain an API key?",
+    "content": "Question: How can I obtain an API key?\n\nAnswer: Customers should first confirm whether API access is enabled for their NovaDesk workspace.\n\nAuthorized administrators can check whether an API Credentials or Developer Settings section is available.\n\nIf API key management is supported, they should follow the available credential-generation instructions.\n\nCustomers must keep API keys confidential and avoid sharing them in support tickets.\n\nSupport should verify authorization before assisting with API access."
+  },
+  {
+    "faq_id": "integrations_faq.md_5",
+    "category": "integrations",
+    "faq_number": 5,
+    "question": "How do I authenticate API requests?",
+    "content": "Question: How do I authenticate API requests?\n\nAnswer: API authentication requirements depend on the enabled NovaDesk API configuration.\n\nCustomers should consult the official developer documentation provided for their environment.\n\nThey should use only the authentication method specified by that documentation.\n\nAPI keys, access tokens, and other credentials must be transmitted securely.\n\nThis demo knowledge base does not define a specific authentication header, token format, or OAuth implementation."
+  },
+  {
+    "faq_id": "integrations_faq.md_6",
+    "category": "integrations",
+    "faq_number": 6,
+    "question": "What should I do if my API key is invalid?",
+    "content": "Question: What should I do if my API key is invalid?\n\nAnswer: An invalid API key may prevent an external application from accessing NovaDesk.\n\nCustomers should verify that they are using the correct credential for the intended environment.\n\nThey should check whether the credential has expired, been revoked, or been entered incorrectly.\n\nIf credential rotation is supported, an authorized administrator can review the available replacement process.\n\nCustomers should not include complete API keys in support messages."
+  },
+  {
+    "faq_id": "integrations_faq.md_7",
+    "category": "integrations",
+    "faq_number": 7,
+    "question": "Can I regenerate or revoke an API key?",
+    "content": "Question: Can I regenerate or revoke an API key?\n\nAnswer: API credential rotation and revocation depend on the available credential-management features.\n\nAuthorized administrators should check the relevant API or Developer Settings section.\n\nIf revocation is supported, they should verify which connected applications depend on the credential before revoking it.\n\nAffected applications may need to be reconfigured with replacement credentials.\n\nSupport should confirm the available procedure before giving specific instructions."
+  },
+  {
+    "faq_id": "integrations_faq.md_8",
+    "category": "integrations",
+    "faq_number": 8,
+    "question": "Does NovaDesk support webhooks?",
+    "content": "Question: Does NovaDesk support webhooks?\n\nAnswer: Webhook support is not guaranteed for every NovaDesk account or subscription.\n\nCustomers should review the available Integrations or Developer Settings options.\n\nIf webhooks are enabled, customers can consult the provided configuration instructions.\n\nThe supported event types, delivery guarantees, and payload formats are not defined in this demo knowledge base.\n\nSupport should verify webhook availability before promising automated event delivery."
+  },
+  {
+    "faq_id": "integrations_faq.md_9",
+    "category": "integrations",
+    "faq_number": 9,
+    "question": "Why is my webhook not receiving events?",
+    "content": "Question: Why is my webhook not receiving events?\n\nAnswer: Customers should first confirm that webhook functionality is enabled.\n\nThey should verify the configured destination and any available event subscriptions.\n\nIf delivery logs are provided, customers can review them for failed attempts or configuration errors.\n\nThe receiving application should be checked for connectivity and authorization problems.\n\nIf the issue remains unresolved, customers should contact support with timestamps and non-sensitive error details."
+  },
+  {
+    "faq_id": "integrations_faq.md_10",
+    "category": "integrations",
+    "faq_number": 10,
+    "question": "Does NovaDesk have API rate limits?",
+    "content": "Question: Does NovaDesk have API rate limits?\n\nAnswer: API rate limits may apply to protect service reliability.\n\nThe exact request quotas, time windows, and enforcement rules are not specified in this demo knowledge base.\n\nCustomers should consult the applicable API documentation or contact support for verified limits.\n\nApplications should avoid unnecessary repeated requests and implement appropriate retry handling.\n\nSupport must not promise unlimited API usage."
+  },
+  {
+    "faq_id": "integrations_faq.md_11",
+    "category": "integrations",
+    "faq_number": 11,
+    "question": "What should I do if I receive an API rate-limit error?",
+    "content": "Question: What should I do if I receive an API rate-limit error?\n\nAnswer: A rate-limit response may indicate that an application has exceeded an allowed request threshold.\n\nCustomers should reduce unnecessary API requests and check the applicable rate-limit guidance.\n\nWhere supported, applications should respect server-provided retry instructions.\n\nRepeated requests should use appropriate backoff rather than continuous immediate retries.\n\nCustomers should contact support if rate-limit errors persist despite following the documented limits."
+  },
+  {
+    "faq_id": "integrations_faq.md_12",
+    "category": "integrations",
+    "faq_number": 12,
+    "question": "Why am I receiving an API authentication error?",
+    "content": "Question: Why am I receiving an API authentication error?\n\nAnswer: API authentication errors may occur when credentials are missing, invalid, expired, or not authorized.\n\nCustomers should verify their credential configuration and the authentication requirements for the intended environment.\n\nThey should also confirm that their account has permission to access the requested resource.\n\nCustomers must not send passwords, complete API keys, or access tokens to support.\n\nIf authentication continues to fail, support should investigate using sanitized error details."
+  },
+  {
+    "faq_id": "integrations_faq.md_13",
+    "category": "integrations",
+    "faq_number": 13,
+    "question": "Why is my API request returning an error?",
+    "content": "Question: Why is my API request returning an error?\n\nAnswer: API requests may fail because of invalid input, authentication problems, permission restrictions, rate limits, or temporary service issues.\n\nCustomers should review the response status and any available error message.\n\nThey should verify that their request follows the documented endpoint requirements.\n\nFor persistent failures, customers should provide the approximate timestamp, relevant request details, and a sanitized error response.\n\nSupport should avoid assuming a specific cause without investigating the error."
+  },
+  {
+    "faq_id": "integrations_faq.md_14",
+    "category": "integrations",
+    "faq_number": 14,
+    "question": "Can I integrate NovaDesk with a CRM system?",
+    "content": "Question: Can I integrate NovaDesk with a CRM system?\n\nAnswer: CRM integration availability depends on whether the specific CRM platform is supported.\n\nCustomers should check the available integrations and confirm compatibility with their CRM provider.\n\nIf a supported connector exists, they can follow its documented setup process.\n\nCustom integration may require API access and additional development.\n\nThis demo knowledge base does not guarantee compatibility with any named CRM provider."
+  },
+  {
+    "faq_id": "integrations_faq.md_15",
+    "category": "integrations",
+    "faq_number": 15,
+    "question": "Can NovaDesk integrate with automation platforms?",
+    "content": "Question: Can NovaDesk integrate with automation platforms?\n\nAnswer: Integration with automation platforms depends on available connectors, API access, and supported event mechanisms.\n\nCustomers should review the supported integration options for their workspace.\n\nIf an automation platform is not listed, support should verify whether an API-based integration is possible.\n\nThe availability of triggers, actions, and automated workflows is not guaranteed.\n\nSupport should not promise compatibility without confirmation."
+  },
+  {
+    "faq_id": "integrations_faq.md_16",
+    "category": "integrations",
+    "faq_number": 16,
+    "question": "Can I import data from another application?",
+    "content": "Question: Can I import data from another application?\n\nAnswer: Data import capabilities depend on the enabled NovaDesk features and supported data formats.\n\nCustomers should check whether an Import option is available in the relevant workspace section.\n\nBefore importing information, they should review field mappings, permissions, and potential duplicate records.\n\nCustomers should keep a suitable backup of important source data.\n\nThe supported import formats and maximum file sizes are not defined in this demo knowledge base."
+  },
+  {
+    "faq_id": "integrations_faq.md_17",
+    "category": "integrations",
+    "faq_number": 17,
+    "question": "Can I export NovaDesk data to another system?",
+    "content": "Question: Can I export NovaDesk data to another system?\n\nAnswer: Customers can review available report export options and any enabled data integration features.\n\nExport permissions may depend on workspace roles and subscription capabilities.\n\nThe exact supported export formats and API-based data extraction methods are not specified in this demo knowledge base.\n\nCustomers should verify that the receiving system can process the exported information.\n\nIf an export fails, they should consult the Technical Support FAQ or contact support."
+  },
+  {
+    "faq_id": "integrations_faq.md_18",
+    "category": "integrations",
+    "faq_number": 18,
+    "question": "Why is my third-party integration disconnected?",
+    "content": "Question: Why is my third-party integration disconnected?\n\nAnswer: An integration may become disconnected because of expired authorization, revoked permissions, changed credentials, or external service problems.\n\nCustomers should check the integration status and any available error messages.\n\nIf reconnection is supported, an authorized user can follow the provided authorization instructions.\n\nCustomers should also verify whether the external service is experiencing an outage.\n\nIf reconnection fails, support should investigate the affected integration and relevant timestamps."
+  },
+  {
+    "faq_id": "integrations_faq.md_19",
+    "category": "integrations",
+    "faq_number": 19,
+    "question": "How can I disconnect a third-party integration?",
+    "content": "Question: How can I disconnect a third-party integration?\n\nAnswer: Authorized administrators should open the available Integrations settings and locate the connected application.\n\nIf a Disconnect or Remove option is provided, they should review the consequences before confirming.\n\nDisconnecting an integration may interrupt synchronization or automated workflows.\n\nCustomers should verify whether any external credentials or permissions must also be revoked.\n\nIf the removal option is unavailable, they should contact support for assistance."
+  },
+  {
+    "faq_id": "integrations_faq.md_20",
+    "category": "integrations",
+    "faq_number": 20,
+    "question": "How can I report an API or integration problem?",
+    "content": "Question: How can I report an API or integration problem?\n\nAnswer: Customers should submit a support ticket describing the affected API operation or integration.\n\nThey should include the expected behavior, actual behavior, approximate timestamp, and any available sanitized error messages.\n\nWhere applicable, they should identify the external service and the steps needed to reproduce the issue.\n\nCustomers must not include passwords, API keys, access tokens, or other confidential credentials.\n\nSupport can route the ticket to an appropriate technical specialist when further investigation is required."
+  },
+  {
+    "faq_id": "privacy_faq.md_1",
+    "category": "privacy",
+    "faq_number": 1,
+    "question": "How does NovaDesk protect customer data?",
+    "content": "Question: How does NovaDesk protect customer data?\n\nAnswer: NovaDesk's demo privacy model requires customer information to be handled through authorized access and appropriate security procedures.\n\nCustomers should use strong passwords, enable available account security features, and assign workspace permissions carefully.\n\nThe exact encryption standards, security certifications, and technical safeguards are not defined in this demo knowledge base.\n\nSupport should not promise specific security protections without verified documentation.\n\nCustomers can contact support for information about applicable data-protection practices."
+  },
+  {
+    "faq_id": "privacy_faq.md_2",
+    "category": "privacy",
+    "faq_number": 2,
+    "question": "Who can access my workspace data?",
+    "content": "Question: Who can access my workspace data?\n\nAnswer: Workspace information should be accessible only to users with appropriate permissions.\n\nAccess may depend on workspace membership and assigned roles such as Administrator, Editor, or Viewer.\n\nWorkspace administrators are responsible for reviewing membership and permissions.\n\nCustomers who suspect unauthorized access should report the issue immediately.\n\nSupport must verify authorization before discussing private workspace information."
+  },
+  {
+    "faq_id": "privacy_faq.md_3",
+    "category": "privacy",
+    "faq_number": 3,
+    "question": "How can I request a copy of my personal data?",
+    "content": "Question: How can I request a copy of my personal data?\n\nAnswer: Customers can submit a personal data access request through NovaDesk's official support channel.\n\nThe request should identify the account involved and describe the information being requested.\n\nSupport may need to verify the requester's identity and authority before processing the request.\n\nThe available data, delivery method, and processing timeline depend on the applicable policy and legal requirements.\n\nSupport should not disclose personal data before completing the required verification."
+  },
+  {
+    "faq_id": "privacy_faq.md_4",
+    "category": "privacy",
+    "faq_number": 4,
+    "question": "How can I request deletion of my personal data?",
+    "content": "Question: How can I request deletion of my personal data?\n\nAnswer: Customers can submit a personal data deletion request through the official support channel.\n\nSupport should verify the requester's identity and determine which information is eligible for deletion.\n\nSome information may need to be retained where required or permitted by applicable obligations.\n\nDeleting personal data may affect account access or available services.\n\nSupport should not promise immediate or complete deletion without confirming the applicable requirements."
+  },
+  {
+    "faq_id": "privacy_faq.md_5",
+    "category": "privacy",
+    "faq_number": 5,
+    "question": "How long does NovaDesk retain customer data?",
+    "content": "Question: How long does NovaDesk retain customer data?\n\nAnswer: The exact data-retention periods are not specified in this demo knowledge base.\n\nRetention may depend on the type of information, account status, operational requirements, and applicable legal obligations.\n\nCustomers can contact support to request information about the retention policy relevant to their data.\n\nSupport should provide only verified retention information.\n\nNo fixed retention duration should be promised without an approved policy."
+  },
+  {
+    "faq_id": "privacy_faq.md_6",
+    "category": "privacy",
+    "faq_number": 6,
+    "question": "Can I download or export my personal data?",
+    "content": "Question: Can I download or export my personal data?\n\nAnswer: Customers may be able to export certain information through available NovaDesk reporting or data-export features.\n\nThe supported data types and export formats depend on the enabled features and permissions.\n\nA formal personal data access request may be necessary for information not available through ordinary exports.\n\nSupport should verify authorization before providing private data.\n\nThe demo knowledge base does not guarantee that every category of personal information is directly downloadable."
+  },
+  {
+    "faq_id": "privacy_faq.md_7",
+    "category": "privacy",
+    "faq_number": 7,
+    "question": "Can I correct inaccurate personal information?",
+    "content": "Question: Can I correct inaccurate personal information?\n\nAnswer: Customers can review editable profile information through their account settings.\n\nIf the information can be changed directly, they should update it and save the changes.\n\nFor information that cannot be edited, customers can contact support to request a correction.\n\nSupport may require identity verification before making sensitive changes.\n\nAny correction request should follow the applicable account and privacy procedures."
+  },
+  {
+    "faq_id": "privacy_faq.md_8",
+    "category": "privacy",
+    "faq_number": 8,
+    "question": "Does NovaDesk share customer data with third parties?",
+    "content": "Question: Does NovaDesk share customer data with third parties?\n\nAnswer: Third-party data sharing depends on the services, integrations, and applicable privacy arrangements.\n\nCustomers should review any available privacy documentation and integration permissions.\n\nConnecting an external application may authorize certain data transfers to that service.\n\nThe exact categories of third-party recipients are not defined in this demo knowledge base.\n\nSupport should not claim that data is never shared without verified documentation."
+  },
+  {
+    "faq_id": "privacy_faq.md_9",
+    "category": "privacy",
+    "faq_number": 9,
+    "question": "Where is my NovaDesk data stored?",
+    "content": "Question: Where is my NovaDesk data stored?\n\nAnswer: The geographic storage locations and hosting providers are not specified in this demo knowledge base.\n\nCustomers who require information about data residency or hosting regions should contact support.\n\nSupport should confirm the applicable deployment and hosting details before responding.\n\nCustomers should not assume that their data is stored in a particular country or region."
+  },
+  {
+    "faq_id": "privacy_faq.md_10",
+    "category": "privacy",
+    "faq_number": 10,
+    "question": "Does NovaDesk encrypt customer information?",
+    "content": "Question: Does NovaDesk encrypt customer information?\n\nAnswer: Specific encryption methods and configurations are not defined in this demo knowledge base.\n\nCustomers can request verified security documentation through the official support channel.\n\nSupport should distinguish between encryption during transmission and encryption at rest when providing confirmed information.\n\nSupport must not promise a particular encryption algorithm or standard without supporting documentation."
+  },
+  {
+    "faq_id": "privacy_faq.md_11",
+    "category": "privacy",
+    "faq_number": 11,
+    "question": "How can I report a suspected data breach?",
+    "content": "Question: How can I report a suspected data breach?\n\nAnswer: Customers who suspect a data breach or unauthorized disclosure should contact NovaDesk support immediately.\n\nThey should describe the affected account or workspace, the suspected incident, and the approximate time.\n\nThey should avoid sharing passwords, authentication codes, or unnecessary sensitive information.\n\nSupport should prioritize the report and escalate it to the appropriate security investigation process.\n\nThe exact incident notification timelines are not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "privacy_faq.md_12",
+    "category": "privacy",
+    "faq_number": 12,
+    "question": "What should I do if someone accesses my data without permission?",
+    "content": "Question: What should I do if someone accesses my data without permission?\n\nAnswer: Customers should report suspected unauthorized data access immediately.\n\nThey should secure their account by changing their password and reviewing available security settings.\n\nWhere supported, they should review active sessions and connected applications.\n\nWorkspace administrators should examine relevant user permissions.\n\nSupport should prioritize the incident and investigate the available evidence.\n\nCustomers should not assume the incident has been resolved until the appropriate checks are completed."
+  },
+  {
+    "faq_id": "privacy_faq.md_13",
+    "category": "privacy",
+    "faq_number": 13,
+    "question": "Can I control which team members can view sensitive information?",
+    "content": "Question: Can I control which team members can view sensitive information?\n\nAnswer: Workspace administrators can manage membership and available user roles.\n\nAccess to workspace information depends on the permissions assigned to each user.\n\nAdministrators should apply the minimum permissions necessary for each person's responsibilities.\n\nThe demo knowledge base does not define detailed record-level access controls.\n\nCustomers needing more granular restrictions should contact support to confirm available capabilities."
+  },
+  {
+    "faq_id": "privacy_faq.md_14",
+    "category": "privacy",
+    "faq_number": 14,
+    "question": "Does deleting my account automatically delete all workspace data?",
+    "content": "Question: Does deleting my account automatically delete all workspace data?\n\nAnswer: Account deletion and workspace data deletion may be separate processes.\n\nSome workspace information may belong to an organization rather than an individual user.\n\nData retention obligations and administrative ownership may affect what can be deleted.\n\nCustomers should submit a formal request if they need clarification about personal data and workspace data deletion.\n\nSupport must verify ownership, authorization, and applicable requirements before confirming deletion."
+  },
+  {
+    "faq_id": "privacy_faq.md_15",
+    "category": "privacy",
+    "faq_number": 15,
+    "question": "Are deleted files or records recoverable?",
+    "content": "Question: Are deleted files or records recoverable?\n\nAnswer: Recovery of deleted files or records is not guaranteed.\n\nRecoverability may depend on the available recovery mechanisms, retention rules, and the circumstances of deletion.\n\nCustomers should contact support promptly with the relevant workspace, record details, and approximate deletion time.\n\nSupport should investigate whether restoration is possible and authorized.\n\nNo restoration guarantee or recovery deadline is defined in this demo knowledge base."
+  },
+  {
+    "faq_id": "privacy_faq.md_16",
+    "category": "privacy",
+    "faq_number": 16,
+    "question": "Does NovaDesk create backups of customer data?",
+    "content": "Question: Does NovaDesk create backups of customer data?\n\nAnswer: The exact backup schedule, retention duration, and restoration capabilities are not defined in this demo knowledge base.\n\nCustomers who need backup-related information should contact support for verified details.\n\nThe existence of a backup does not necessarily mean an individual deleted record can be restored.\n\nSupport should not guarantee backup frequency or recovery availability without confirmed documentation."
+  },
+  {
+    "faq_id": "privacy_faq.md_17",
+    "category": "privacy",
+    "faq_number": 17,
+    "question": "Can I transfer my workspace data to another organization?",
+    "content": "Question: Can I transfer my workspace data to another organization?\n\nAnswer: Workspace data transfers may require authorization from the relevant workspace owner or administrator.\n\nCustomers should contact support to determine whether the requested transfer is supported.\n\nThe request should identify the source workspace, intended destination, and type of data involved.\n\nSupport should review access permissions, ownership, and applicable privacy requirements.\n\nThe demo knowledge base does not guarantee direct organization-to-organization transfers."
+  },
+  {
+    "faq_id": "privacy_faq.md_18",
+    "category": "privacy",
+    "faq_number": 18,
+    "question": "How can I request information about NovaDesk privacy policies?",
+    "content": "Question: How can I request information about NovaDesk privacy policies?\n\nAnswer: Customers can contact NovaDesk support to request applicable privacy documentation.\n\nThey should describe the information they need, such as data collection, retention, sharing, or access procedures.\n\nSupport should provide verified documentation or route the request to the appropriate team.\n\nThe demo knowledge base does not establish a particular privacy certification or legal compliance status."
+  },
+  {
+    "faq_id": "privacy_faq.md_19",
+    "category": "privacy",
+    "faq_number": 19,
+    "question": "What should I do if I receive a suspicious request for my personal data?",
+    "content": "Question: What should I do if I receive a suspicious request for my personal data?\n\nAnswer: Customers should avoid responding to suspicious messages requesting passwords, authentication codes, API keys, or confidential information.\n\nThey should verify the request through NovaDesk's official support channel.\n\nThey should not open suspicious links or download unexpected attachments.\n\nIf they have already disclosed credentials, they should secure the affected account and report the incident immediately.\n\nSupport should escalate suspected phishing or account-compromise reports for investigation."
+  },
+  {
+    "faq_id": "privacy_faq.md_20",
+    "category": "privacy",
+    "faq_number": 20,
+    "question": "How can I escalate an unresolved privacy or data request?",
+    "content": "Question: How can I escalate an unresolved privacy or data request?\n\nAnswer: Customers can contact support and reference their existing privacy or data-related ticket.\n\nThey should explain what remains unresolved and provide relevant non-sensitive information.\n\nSupport should review the request status, verify authorization where necessary, and route the case to the appropriate privacy or security specialist.\n\nUrgent reports involving suspected unauthorized access or data exposure should receive priority handling.\n\nSupport should not promise a specific resolution deadline without an approved service policy."
+  },
+  {
+    "faq_id": "product_faq.md_1",
+    "category": "product",
+    "faq_number": 1,
+    "question": "What features are available in NovaDesk?",
+    "content": "Question: What features are available in NovaDesk?\n\nAnswer: NovaDesk is a fictional SaaS platform that helps teams organize work, manage information, and monitor activities through dashboards and reports.\n\nFor this demo, its core features include workspaces, dashboards, reports, search, notifications, and team collaboration.\n\nFeature availability may depend on the customer's subscription plan and assigned permissions.\n\nCustomers should review their account settings or contact support to confirm access to a specific feature."
+  },
+  {
+    "faq_id": "product_faq.md_2",
+    "category": "product",
+    "faq_number": 2,
+    "question": "How can I create a new workspace?",
+    "content": "Question: How can I create a new workspace?\n\nAnswer: Customers with workspace creation permissions can open the Workspaces section and select Create Workspace.\n\nThey should enter a workspace name, complete the required information, and save the workspace.\n\nIf the Create Workspace option is unavailable, customers should contact their workspace administrator to confirm their permissions.\n\nThe maximum number of workspaces is not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "product_faq.md_3",
+    "category": "product",
+    "faq_number": 3,
+    "question": "How can I invite team members to my workspace?",
+    "content": "Question: How can I invite team members to my workspace?\n\nAnswer: Workspace administrators can open Workspace Settings → Members and select Invite Member.\n\nThey should enter the team member's email address and choose an appropriate role.\n\nThe invited user may need to accept an invitation before accessing the workspace.\n\nIf the invitation does not arrive, the administrator should verify the email address and ask the recipient to check their spam folder."
+  },
+  {
+    "faq_id": "product_faq.md_4",
+    "category": "product",
+    "faq_number": 4,
+    "question": "What user roles are available in NovaDesk?",
+    "content": "Question: What user roles are available in NovaDesk?\n\nAnswer: For this demo, NovaDesk supports three example workspace roles: Administrator, Editor, and Viewer.\n\nAdministrators can manage workspace settings and membership.\n\nEditors can modify permitted workspace content.\n\nViewers can access permitted information without editing it.\n\nActual permissions should be checked before performing sensitive actions."
+  },
+  {
+    "faq_id": "product_faq.md_5",
+    "category": "product",
+    "faq_number": 5,
+    "question": "How can I change a team member's role?",
+    "content": "Question: How can I change a team member's role?\n\nAnswer: Workspace administrators can open Workspace Settings → Members.\n\nThey should select the relevant team member and review the available role-management options.\n\nAfter choosing the appropriate role, they should save the change.\n\nCustomers without administrative permissions should contact their workspace administrator.\n\nSupport must verify authorization before assisting with permission changes."
+  },
+  {
+    "faq_id": "product_faq.md_6",
+    "category": "product",
+    "faq_number": 6,
+    "question": "How can I remove a team member from my workspace?",
+    "content": "Question: How can I remove a team member from my workspace?\n\nAnswer: Workspace administrators can open Workspace Settings → Members and locate the relevant team member.\n\nThey can select the available Remove Member option and confirm the action.\n\nRemoving a member may revoke their access to workspace information.\n\nAdministrators should verify the selected account before completing the action.\n\nIf the removal fails, support should investigate the workspace permissions and any displayed error."
+  },
+  {
+    "faq_id": "product_faq.md_7",
+    "category": "product",
+    "faq_number": 7,
+    "question": "How can I customize my NovaDesk dashboard?",
+    "content": "Question: How can I customize my NovaDesk dashboard?\n\nAnswer: Customers can open their dashboard and review the available customization options.\n\nDepending on their permissions, they may be able to adjust displayed widgets, filters, and dashboard views.\n\nThey should save supported changes after configuring the dashboard.\n\nIf a customization option is unavailable, customers should confirm their permissions and subscription feature availability."
+  },
+  {
+    "faq_id": "product_faq.md_8",
+    "category": "product",
+    "faq_number": 8,
+    "question": "How can I create a report in NovaDesk?",
+    "content": "Question: How can I create a report in NovaDesk?\n\nAnswer: Customers with reporting permissions can open Reports and select Create Report.\n\nThey should choose the available report type, configure the relevant filters, and select the required date range.\n\nAfter reviewing the configuration, they can generate the report.\n\nIf report generation fails, customers should follow the troubleshooting guidance in the Technical Support FAQ.\n\nThe exact report types available are not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "product_faq.md_9",
+    "category": "product",
+    "faq_number": 9,
+    "question": "Can I schedule reports to run automatically?",
+    "content": "Question: Can I schedule reports to run automatically?\n\nAnswer: Automated report scheduling is not guaranteed for every NovaDesk subscription.\n\nCustomers should open Reports and check whether a Schedule option is available.\n\nIf scheduling is supported, they can review the available frequency and delivery settings.\n\nCustomers who cannot find the feature should contact support to confirm whether it is available for their plan.\n\nSupport should not promise scheduling capabilities or delivery intervals that have not been verified."
+  },
+  {
+    "faq_id": "product_faq.md_10",
+    "category": "product",
+    "faq_number": 10,
+    "question": "How can I filter information on my dashboard?",
+    "content": "Question: How can I filter information on my dashboard?\n\nAnswer: Customers can use available dashboard filters to narrow the information displayed.\n\nFilters may include date ranges, workspace selections, or other supported criteria.\n\nCustomers should review active filters if expected information is missing.\n\nThey can clear or adjust filters to restore a broader view.\n\nIf information remains missing after changing filters, customers should contact support."
+  },
+  {
+    "faq_id": "product_faq.md_11",
+    "category": "product",
+    "faq_number": 11,
+    "question": "How can I search for information in NovaDesk?",
+    "content": "Question: How can I search for information in NovaDesk?\n\nAnswer: Customers can use the available search functionality to locate supported records or workspace information.\n\nThey should enter relevant keywords and review the search results.\n\nSearch visibility may depend on workspace membership and user permissions.\n\nIf expected records do not appear, customers should confirm that they are searching within the correct workspace and have permission to access the information.\n\nThe exact search operators and advanced search capabilities are not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "product_faq.md_12",
+    "category": "product",
+    "faq_number": 12,
+    "question": "Can multiple team members collaborate in the same workspace?",
+    "content": "Question: Can multiple team members collaborate in the same workspace?\n\nAnswer: NovaDesk's demo workspace model supports multiple team members with different roles.\n\nAuthorized members can access and work with permitted workspace information.\n\nThe ability to edit specific records depends on assigned permissions.\n\nReal-time simultaneous editing and conflict-resolution behavior are not defined in this demo knowledge base.\n\nCustomers should not assume that changes made by multiple users will automatically merge."
+  },
+  {
+    "faq_id": "product_faq.md_13",
+    "category": "product",
+    "faq_number": 13,
+    "question": "How can I change my default workspace?",
+    "content": "Question: How can I change my default workspace?\n\nAnswer: Customers who belong to multiple workspaces can review their available workspaces through the workspace selector.\n\nThey can switch to another workspace that they are authorized to access.\n\nA persistent default-workspace preference is not defined in this demo knowledge base.\n\nIf customers need a particular workspace to open automatically, support should confirm whether that option is available."
+  },
+  {
+    "faq_id": "product_faq.md_14",
+    "category": "product",
+    "faq_number": 14,
+    "question": "How can I download a report from NovaDesk?",
+    "content": "Question: How can I download a report from NovaDesk?\n\nAnswer: Customers with reporting permissions can open the Reports section and locate an available generated report.\n\nThey should select the supported Download or Export option.\n\nAvailable export formats may depend on the report type and enabled features.\n\nIf the download fails, customers should follow the report-download troubleshooting guidance in the Technical Support FAQ.\n\nThe exact supported export formats are not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "product_faq.md_15",
+    "category": "product",
+    "faq_number": 15,
+    "question": "Can I share a NovaDesk report with another user?",
+    "content": "Question: Can I share a NovaDesk report with another user?\n\nAnswer: Customers can share report information only through sharing options permitted by their workspace settings.\n\nThey should verify that the recipient is authorized to access the report.\n\nIf direct report sharing is unavailable, customers should contact their workspace administrator to review permitted alternatives.\n\nCustomers should not share confidential workspace information with unauthorized recipients.\n\nPublic report links and external sharing capabilities are not guaranteed in this demo knowledge base."
+  },
+  {
+    "faq_id": "product_faq.md_16",
+    "category": "product",
+    "faq_number": 16,
+    "question": "How can I manage notification preferences?",
+    "content": "Question: How can I manage notification preferences?\n\nAnswer: Customers can review available notification settings through Account Settings → Notifications.\n\nThey can enable or disable supported notification categories according to their preferences.\n\nSome security-related or essential service notifications may not be optional.\n\nIf notification settings are unavailable or notifications are not being delivered, customers should contact support.\n\nThe exact notification channels are not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "product_faq.md_17",
+    "category": "product",
+    "faq_number": 17,
+    "question": "Can I restore a deleted workspace or record?",
+    "content": "Question: Can I restore a deleted workspace or record?\n\nAnswer: Recovery of deleted workspaces or records is not guaranteed in this demo knowledge base.\n\nCustomers who accidentally delete important information should contact support as soon as possible.\n\nThey should provide the workspace or record details and the approximate deletion time.\n\nSupport should investigate whether recovery is technically possible and permitted.\n\nSupport must not promise restoration until recoverability has been confirmed."
+  },
+  {
+    "faq_id": "product_faq.md_18",
+    "category": "product",
+    "faq_number": 18,
+    "question": "Why can I not access a particular NovaDesk feature?",
+    "content": "Question: Why can I not access a particular NovaDesk feature?\n\nAnswer: Feature access may be restricted by subscription plans, workspace permissions, or administrative settings.\n\nCustomers should confirm that they are signed in to the correct account and workspace.\n\nThey should review their subscription details and ask their workspace administrator to verify their role.\n\nIf the feature should be available but remains inaccessible, support should investigate the account configuration and any error messages."
+  },
+  {
+    "faq_id": "product_faq.md_19",
+    "category": "product",
+    "faq_number": 19,
+    "question": "How can I request a new feature in NovaDesk?",
+    "content": "Question: How can I request a new feature in NovaDesk?\n\nAnswer: Customers can submit a feature request through NovaDesk's official support channel.\n\nThey should describe the requested functionality, the business problem it would solve, and any relevant examples.\n\nSupport can record the request for product-team review.\n\nSubmitting a feature request does not guarantee that the feature will be developed or released.\n\nNo specific implementation timeline should be promised without an approved product announcement."
+  },
+  {
+    "faq_id": "product_faq.md_20",
+    "category": "product",
+    "faq_number": 20,
+    "question": "How can I report a problem with an existing product feature?",
+    "content": "Question: How can I report a problem with an existing product feature?\n\nAnswer: Customers experiencing problems with a NovaDesk feature should submit a support ticket.\n\nThey should identify the affected feature, describe the expected behavior, explain what actually happened, and include any visible error messages.\n\nSupport may request the workspace, browser details, approximate time, and steps to reproduce the problem.\n\nThe ticket can be routed to an appropriate technical specialist when additional investigation is required.\n\nCustomers should avoid including passwords, authentication codes, or confidential information that is not necessary for troubleshooting."
+  },
+  {
+    "faq_id": "technical_faq.md_1",
+    "category": "technical",
+    "faq_number": 1,
+    "question": "Why does the application crash when I open it?",
+    "content": "Question: Why does the application crash when I open it?\n\nAnswer: Application crashes may be caused by outdated application versions, browser compatibility issues, corrupted cached data, or temporary service problems. Customers should restart the application, verify that they are using a supported version, and try again. If the issue continues, support should collect the error message, device or browser details, and steps to reproduce the crash."
+  },
+  {
+    "faq_id": "technical_faq.md_2",
+    "category": "technical",
+    "faq_number": 2,
+    "question": "Why does report export fail?",
+    "content": "Question: Why does report export fail?\n\nAnswer: Report exports may fail because of large datasets, temporary service issues, browser interruptions, or insufficient permissions. Customers should retry the export, check their permissions, and try a smaller date range if possible. If the issue persists, support should request the report type, selected date range, and error message."
+  },
+  {
+    "faq_id": "technical_faq.md_3",
+    "category": "technical",
+    "faq_number": 3,
+    "question": "The dashboard is loading slowly. How can I fix it?",
+    "content": "Question: The dashboard is loading slowly. How can I fix it?\n\nAnswer: Customers can refresh the dashboard, check their internet connection, close unnecessary browser tabs, and clear cached browser data if appropriate. If the dashboard remains slow, support should collect the affected page, approximate time, browser details, and whether other users experience the same issue."
+  },
+  {
+    "faq_id": "technical_faq.md_4",
+    "category": "technical",
+    "faq_number": 4,
+    "question": "I cannot log in even though my password is correct. What should I do?",
+    "content": "Question: I cannot log in even though my password is correct. What should I do?\n\nAnswer: Customers should verify that they are using the correct registered email address, check whether Caps Lock is enabled, and attempt a password reset. They should also check whether the account is temporarily locked. If login continues to fail, support should investigate the account status and authentication errors."
+  },
+  {
+    "faq_id": "technical_faq.md_5",
+    "category": "technical",
+    "faq_number": 5,
+    "question": "Which browsers should I use?",
+    "content": "Question: Which browsers should I use?\n\nAnswer: For this demo project, customers should use a recent version of Chrome, Firefox, Edge, or Safari. Keeping the browser updated helps improve compatibility and security. If a problem occurs in one browser, customers can test another supported browser to help identify the issue."
+  },
+  {
+    "faq_id": "technical_faq.md_6",
+    "category": "technical",
+    "faq_number": 6,
+    "question": "What information should I provide when reporting a technical issue?",
+    "content": "Question: What information should I provide when reporting a technical issue?\n\nAnswer: Customers should include a clear description of the problem, the steps that caused it, the expected behavior, the actual behavior, any visible error message, and the approximate time of occurrence. Browser or device details and screenshots can also help support investigate the issue. Customers should avoid sharing passwords, authentication codes, or sensitive payment information."
+  },
+  {
+    "faq_id": "technical_faq.md_7",
+    "category": "technical",
+    "faq_number": 7,
+    "question": "Why does NovaDesk display a blank page or white screen?",
+    "content": "Question: Why does NovaDesk display a blank page or white screen?\n\nAnswer: A blank page may occur because of a browser rendering problem, corrupted cached data, a browser extension conflict, or a temporary application error.\n\nCustomers should refresh the page, try opening NovaDesk in a private browsing window, and check whether the issue occurs in another supported browser.\n\nIf the problem continues, customers should contact support with the affected page, browser version, approximate time, and any visible error message.\n\nSupport should investigate whether the issue affects one customer or multiple users."
+  },
+  {
+    "faq_id": "technical_faq.md_8",
+    "category": "technical",
+    "faq_number": 8,
+    "question": "Why am I getting a network connection error in NovaDesk?",
+    "content": "Question: Why am I getting a network connection error in NovaDesk?\n\nAnswer: Customers may experience network errors, connection failures, or messages such as \"Unable to connect\" when NovaDesk cannot communicate with the service.\n\nPossible causes include unstable internet connectivity, corporate network restrictions, or temporary server problems.\n\nCustomers should check whether other websites are accessible, verify their internet connection, and retry the affected action when safe.\n\nIf the problem continues, support should collect the exact error message, approximate time, affected feature, and relevant network details.\n\nIf several users are affected simultaneously, support should investigate whether the problem is related to a wider NovaDesk service outage.\n\nCustomers should not be instructed to disable security protections without an approved troubleshooting procedure."
+  },
+  {
+    "faq_id": "technical_faq.md_9",
+    "category": "technical",
+    "faq_number": 9,
+    "question": "Why does the NovaDesk application freeze or become unresponsive?",
+    "content": "Question: Why does the NovaDesk application freeze or become unresponsive?\n\nAnswer: If NovaDesk freezes, stops responding, or gets stuck while a customer is using it, the issue may be related to browser resource usage, large operations, or temporary application problems.\n\nFreezing means the application remains open but does not respond normally. This is different from an application crash, where the application closes or fails to open.\n\nCustomers should wait briefly to see whether the operation finishes.\n\nIf the application remains frozen, they can refresh the page or restart their browser.\n\nRefreshing may discard unsaved changes.\n\nIf the issue happens repeatedly, support should collect the affected feature, browser information, approximate time, and steps to reproduce the freezing problem."
+  },
+  {
+    "faq_id": "technical_faq.md_10",
+    "category": "technical",
+    "faq_number": 10,
+    "question": "Why am I unable to upload a file to NovaDesk?",
+    "content": "Question: Why am I unable to upload a file to NovaDesk?\n\nAnswer: File uploads may fail because of an unsupported file format, a file-size restriction, an interrupted connection, or a temporary service problem.\n\nCustomers should confirm that the selected file meets the upload requirements shown in the application.\n\nThey should check their internet connection and retry the upload.\n\nIf the upload continues to fail, support should request the file type, approximate file size, affected feature, and error message.\n\nThe exact supported file formats and maximum upload sizes are not specified in this demo knowledge base.\n\nSupport should not invent these limits."
+  },
+  {
+    "faq_id": "technical_faq.md_11",
+    "category": "technical",
+    "faq_number": 11,
+    "question": "Why is some information missing from my dashboard?",
+    "content": "Question: Why is some information missing from my dashboard?\n\nAnswer: Missing dashboard information may result from active filters, an incorrect date range, insufficient permissions, delayed data processing, or a temporary application issue.\n\nCustomers should review the selected filters and date range, refresh the dashboard, and confirm that they are viewing the correct workspace or account.\n\nIf the information remains missing, support should collect the affected dashboard, expected information, applied filters, and approximate time.\n\nSupport should investigate whether the underlying records exist before concluding that data has been deleted."
+  },
+  {
+    "faq_id": "technical_faq.md_12",
+    "category": "technical",
+    "faq_number": 12,
+    "question": "Why are my changes not saving in NovaDesk?",
+    "content": "Question: Why are my changes not saving in NovaDesk?\n\nAnswer: Customers may report that their changes are not saving, updates are not being saved, or the Save button does not work.\n\nThis may happen because of an interrupted connection, an expired login session, missing required fields, insufficient permissions, or an application error.\n\nCustomers should check for validation messages, confirm that required fields are completed, and verify their internet connection.\n\nThey can retry saving when it is safe to do so.\n\nCustomers should avoid submitting the same operation repeatedly if it could create duplicate records.\n\nIf changes still cannot be saved, support should collect the affected feature, error message, approximate time, and steps to reproduce the problem."
+  },
+  {
+    "faq_id": "technical_faq.md_13",
+    "category": "technical",
+    "faq_number": 13,
+    "question": "Why is my exported report not downloading?",
+    "content": "Question: Why is my exported report not downloading?\n\nAnswer: A report may be generated successfully but fail to download because of browser download restrictions, an interrupted connection, or a temporary application issue.\n\nCustomers should check their browser's download history and confirm that downloads are not being blocked.\n\nThey can retry the download if the report remains available.\n\nIf the problem continues, support should collect the report type, approximate export time, browser details, and any error message.\n\nCustomers should not repeatedly generate large reports when a completed export may already exist."
+  },
+  {
+    "faq_id": "technical_faq.md_14",
+    "category": "technical",
+    "faq_number": 14,
+    "question": "Why am I not receiving NovaDesk notifications?",
+    "content": "Question: Why am I not receiving NovaDesk notifications?\n\nAnswer: Missing notifications may be caused by disabled notification preferences, browser restrictions, email filtering, or a temporary delivery problem.\n\nCustomers should review any available notification settings and check their spam or junk folder for email notifications.\n\nIf browser notifications are involved, they should confirm that notification permissions are enabled.\n\nIf the issue continues, support should request the notification type, expected delivery time, and affected account.\n\nThe exact notification channels and delivery guarantees are not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "technical_faq.md_15",
+    "category": "technical",
+    "faq_number": 15,
+    "question": "Why does NovaDesk keep logging me out automatically?",
+    "content": "Question: Why does NovaDesk keep logging me out automatically?\n\nAnswer: Unexpected sign-outs may occur because of session expiration, browser cookie restrictions, security-related session invalidation, or a temporary authentication problem.\n\nCustomers should sign in again and check whether the issue occurs repeatedly.\n\nThey can test another supported browser and review whether browser settings or extensions are blocking required session cookies.\n\nCustomers should not disable important browser security protections merely to remain signed in.\n\nIf the issue persists, support should collect the approximate sign-out time, browser details, and frequency of the problem.\n\nThe exact NovaDesk session timeout duration is not specified in this demo knowledge base."
+  },
+  {
+    "faq_id": "technical_faq.md_16",
+    "category": "technical",
+    "faq_number": 16,
+    "question": "What should I do if NovaDesk is down or the entire service is unavailable?",
+    "content": "Question: What should I do if NovaDesk is down or the entire service is unavailable?\n\nAnswer: A NovaDesk service outage may prevent an entire team, multiple employees, or many customers from accessing the application.\n\nCustomers may report that NovaDesk is down, the whole team cannot log in, nobody can access the service, or all employees are experiencing the same problem.\n\nThis may indicate a widespread service interruption rather than an individual internet connection problem.\n\nCustomers should check official NovaDesk service-status communications when available.\n\nSupport should collect the affected features, approximate start time, error messages, number of affected users, and business impact.\n\nWidespread outages and critical service interruptions should be escalated according to the support team's incident-management procedures.\n\nSupport should not promise a restoration time unless an approved estimate is available.\n\nCustomers should avoid repeated operations that might create duplicate requests."
+  },
+  {
+    "faq_id": "technical_faq.md_17",
+    "category": "technical",
+    "faq_number": 17,
+    "question": "What should I do if NovaDesk shows an unexpected error message?",
+    "content": "Question: What should I do if NovaDesk shows an unexpected error message?\n\nAnswer: Customers may encounter unexpected errors, unknown errors, generic error messages, or messages indicating that something went wrong while using NovaDesk.\n\nAn unexpected error may appear when opening a page, saving information, loading a feature, or performing another action.\n\nCustomers should record the exact error message and note which action caused it.\n\nThey can refresh the page or retry the action when doing so is safe.\n\nIf the error continues, support should collect the error text, affected feature, approximate time, and steps to reproduce the issue.\n\nScreenshots may help, provided they do not expose passwords, authentication codes, or sensitive customer information.\n\nSupport should investigate the error rather than assume its cause from a generic message."
+  },
+  {
+    "faq_id": "technical_faq.md_18",
+    "category": "technical",
+    "faq_number": 18,
+    "question": "Why do I receive an access denied or permission error?",
+    "content": "Question: Why do I receive an access denied or permission error?\n\nAnswer: An access denied message may occur when a customer does not have permission to use a feature, view a record, or perform an action.\n\nCustomers should confirm that they are signed in to the correct account or workspace.\n\nThey should check whether the feature requires an administrative role or additional permissions.\n\nIf access is expected but unavailable, customers should contact their workspace administrator or NovaDesk support.\n\nSupport must verify authorization before changing permissions.\n\nCustomers should not attempt to bypass access restrictions."
+  },
+  {
+    "faq_id": "technical_faq.md_19",
+    "category": "technical",
+    "faq_number": 19,
+    "question": "How can I troubleshoot NovaDesk performance problems?",
+    "content": "Question: How can I troubleshoot NovaDesk performance problems?\n\nAnswer: Customers experiencing slow loading, delayed actions, or reduced application responsiveness should first check their internet connection.\n\nThey can close unnecessary browser tabs, restart the browser, and confirm that they are using a supported browser version.\n\nThey should also check whether the problem occurs in a particular feature or across the entire application.\n\nIf the issue persists, support should collect the affected pages, approximate time, browser details, and whether other users experience the same problem.\n\nSupport should use these details to determine whether the issue is related to the customer's environment or a broader service problem."
+  },
+  {
+    "faq_id": "technical_faq.md_20",
+    "category": "technical",
+    "faq_number": 20,
+    "question": "How can I escalate an unresolved technical problem?",
+    "content": "Question: How can I escalate an unresolved technical problem?\n\nAnswer: Customers whose technical issue remains unresolved can request further investigation through their existing support ticket.\n\nThey should provide the ticket reference, a description of the problem, relevant error messages, steps to reproduce the issue, and any troubleshooting already completed.\n\nSupport can escalate the case to an appropriate technical specialist when additional investigation is required.\n\nCritical outages, security-related incidents, and issues affecting multiple customers may require priority escalation.\n\nCustomers should avoid sharing passwords, authentication codes, or sensitive payment details.\n\nEscalation does not guarantee an immediate resolution or a specific repair time."
+  }
+]

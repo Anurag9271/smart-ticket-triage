@@ -1,0 +1,2058 @@
+{
+  "total_queries": 240,
+  "categories": {
+    "account": 40,
+    "billing": 40,
+    "integrations": 40,
+    "privacy": 40,
+    "product": 40,
+    "technical": 40
+  },
+  "unique_faqs_covered": 120,
+  "missing_faqs": [],
+  "issue_count": 0,
+  "warning_count": 488,
+  "issues": [],
+  "warnings": [
+    {
+      "id": "RAGV2_029",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_031",
+      "warning": "too_similar_to_faq",
+      "similarity": 0.844
+    },
+    {
+      "id": "RAGV2_035",
+      "warning": "too_similar_to_faq",
+      "similarity": 0.891
+    },
+    {
+      "id": "RAGV2_041",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_041",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_042",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_042",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_043",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_043",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_044",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_044",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_045",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_045",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_045",
+      "warning": "too_similar_to_faq",
+      "similarity": 0.932
+    },
+    {
+      "id": "RAGV2_046",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_046",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_047",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_047",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_048",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_048",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_049",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_049",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_049",
+      "warning": "too_similar_to_faq",
+      "similarity": 0.811
+    },
+    {
+      "id": "RAGV2_050",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_050",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_051",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_051",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_052",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_052",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_053",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_053",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_054",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_054",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_055",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_055",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_056",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_056",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_057",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_057",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_058",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_058",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_059",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_059",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_060",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_060",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_061",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_061",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_062",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_062",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_063",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_063",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_063",
+      "warning": "too_similar_to_faq",
+      "similarity": 0.821
+    },
+    {
+      "id": "RAGV2_064",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_064",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_065",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_065",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_066",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_066",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_067",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_067",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_067",
+      "warning": "too_similar_to_faq",
+      "similarity": 0.957
+    },
+    {
+      "id": "RAGV2_068",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_068",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_069",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_069",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_070",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_070",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_071",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_071",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_072",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_072",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_073",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_073",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_074",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_074",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_075",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_075",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_076",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_076",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_077",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_077",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_078",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_078",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_079",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_079",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_080",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_080",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_081",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_081",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_081",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_082",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_082",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_083",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_083",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_083",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_084",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_084",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_085",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_085",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_085",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_086",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_086",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_087",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_087",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_087",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_088",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_088",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_089",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_089",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_089",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_090",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_090",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_091",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_091",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_091",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_092",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_092",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_093",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_093",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_093",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_094",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_094",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_095",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_095",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_095",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_096",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_096",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_097",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_097",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_097",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_098",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_098",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_099",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_099",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_099",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_100",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_100",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_101",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_101",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_101",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_102",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_102",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_103",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_103",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_103",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_104",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_104",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_105",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_105",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_105",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_106",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_106",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_107",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_107",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_107",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_108",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_108",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_109",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_109",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_109",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_110",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_110",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_111",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_111",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_111",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_112",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_112",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_113",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_113",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_113",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_114",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_114",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_115",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_115",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_115",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_116",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_116",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_117",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_117",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_117",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_118",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_118",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_119",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_119",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_119",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_120",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_120",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_121",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_121",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_121",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_122",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_122",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_123",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_123",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_123",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_124",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_124",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_125",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_125",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_125",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_126",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_126",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_127",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_127",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_127",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_128",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_128",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_129",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_129",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_129",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_130",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_130",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_131",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_131",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_131",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_132",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_132",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_133",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_133",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_133",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_134",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_134",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_135",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_135",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_135",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_136",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_136",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_137",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_137",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_137",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_138",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_138",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_139",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_139",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_139",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_140",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_140",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_141",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_141",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_141",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_142",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_142",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_143",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_143",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_143",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_144",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_144",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_145",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_145",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_145",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_146",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_146",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_147",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_147",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_147",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_148",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_148",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_149",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_149",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_149",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_150",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_150",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_151",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_151",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_151",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_152",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_152",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_153",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_153",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_153",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_154",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_154",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_155",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_155",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_155",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_156",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_156",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_157",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_157",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_157",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_158",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_158",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_159",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_159",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_159",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_160",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_160",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_161",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_161",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_161",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_162",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_162",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_163",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_163",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_163",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_164",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_164",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_165",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_165",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_165",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_166",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_166",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_167",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_167",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_167",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_168",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_168",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_169",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_169",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_169",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_170",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_170",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_171",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_171",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_171",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_172",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_172",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_173",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_173",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_173",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_174",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_174",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_175",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_175",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_175",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_176",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_176",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_177",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_177",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_177",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_178",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_178",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_179",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_179",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_179",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_180",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_180",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_181",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_181",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_181",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_182",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_182",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_183",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_183",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_183",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_184",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_184",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_185",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_185",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_185",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_186",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_186",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_187",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_187",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_187",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_188",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_188",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_189",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_189",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_189",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_190",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_190",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_191",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_191",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_191",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_192",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_192",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_193",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_193",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_193",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_194",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_194",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_195",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_195",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_195",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_196",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_196",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_197",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_197",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_197",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_198",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_198",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_199",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_199",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_199",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_200",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_200",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_201",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_201",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_201",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_202",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_202",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_203",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_203",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_203",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_204",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_204",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_205",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_205",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_205",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_206",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_206",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_207",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_207",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_207",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_208",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_208",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_208",
+      "warning": "too_similar_to_faq",
+      "similarity": 0.826
+    },
+    {
+      "id": "RAGV2_209",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_209",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_209",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_210",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_210",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_211",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_211",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_211",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_212",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_212",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_213",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_213",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_213",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_214",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_214",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_215",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_215",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_215",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_216",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_216",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_217",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_217",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_217",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_218",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_218",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_219",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_219",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_219",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_220",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_220",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_221",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_221",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_221",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_222",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_222",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_223",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_223",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_223",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_224",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_224",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_225",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_225",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_225",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_226",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_226",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_227",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_227",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_227",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_228",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_228",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_229",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_229",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_229",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_230",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_230",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_231",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_231",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_231",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_232",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_232",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_233",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_233",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_233",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_234",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_234",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_235",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_235",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_235",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_236",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_236",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_237",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_237",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_237",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_238",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_238",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_239",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_239",
+      "warning": "escalation_not_reviewed"
+    },
+    {
+      "id": "RAGV2_239",
+      "warning": "too_similar_to_faq",
+      "similarity": 1.0
+    },
+    {
+      "id": "RAGV2_240",
+      "warning": "answerability_not_reviewed"
+    },
+    {
+      "id": "RAGV2_240",
+      "warning": "escalation_not_reviewed"
+    }
+  ]
+}
