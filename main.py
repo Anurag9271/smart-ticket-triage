@@ -1,4 +1,5 @@
 
+from functools import lru_cache
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query
@@ -10,18 +11,66 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import Ticket
 from ticket_classifier import classify_ticket
-from rag.retriever import FAQRetriever
+
+from rag.hybrid_retriever import HybridFAQRetriever
+from rag.retrieval_adapter import HybridRetrievalAdapter
 from rag.response_generator import SupportResponseGenerator
 
+from escalation_policy import evaluate_escalation
+
+
+# --------------------------------------------------
+# FASTAPI APPLICATION
+# --------------------------------------------------
 
 app = FastAPI(
     title="Smart Customer Support Ticket Triage",
     description=(
         "API for classifying, storing, and managing "
-        "customer support tickets."
+        "customer support tickets with hybrid RAG "
+        "and human review."
     ),
-    version="1.2.0",
+    version="1.3.0",
 )
+
+
+# --------------------------------------------------
+# RAG DEPENDENCIES
+# --------------------------------------------------
+
+@lru_cache(maxsize=1)
+def get_hybrid_retriever():
+    """
+    Initialize the hybrid retriever once per process.
+
+    The retriever combines:
+    - ChromaDB semantic search
+    - BM25 keyword search
+    - Reciprocal Rank Fusion (RRF)
+    """
+    return HybridFAQRetriever()
+
+
+@lru_cache(maxsize=1)
+def get_retrieval_adapter():
+    """
+    Convert hybrid retrieval results into the
+    format expected by SupportResponseGenerator.
+    """
+    return HybridRetrievalAdapter(
+        max_distance=0.45
+    )
+
+
+@lru_cache(maxsize=1)
+def get_response_generator():
+    """
+    Reuse the Ollama response generator configuration.
+    """
+    return SupportResponseGenerator(
+        model_name="llama3.2:3b",
+        max_distance=0.45,
+    )
 
 
 # --------------------------------------------------
@@ -33,7 +82,9 @@ class TicketRequest(BaseModel):
         ...,
         min_length=1,
         description="The customer's email text",
-        examples=["I was charged twice for my subscription."],
+        examples=[
+            "I was charged twice for my subscription."
+        ],
     )
 
 
@@ -53,13 +104,18 @@ class TicketReviewRequest(BaseModel):
     response: str | None = None
 
 
-
 # --------------------------------------------------
 # HEALTH CHECK
 # --------------------------------------------------
 
 @app.get("/health")
 def health_check():
+    """
+    Basic application health check.
+
+    This confirms the API is running, not that
+    PostgreSQL, ChromaDB, or Ollama are available.
+    """
     return {
         "status": "healthy",
         "message": "Ticket triage API is running",
@@ -76,12 +132,10 @@ def list_tickets(
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
 ):
-    # Count all saved tickets.
     total = db.scalar(
         select(func.count()).select_from(Ticket)
     )
 
-    # Fetch one page, newest tickets first.
     statement = (
         select(Ticket)
         .order_by(
@@ -125,7 +179,6 @@ def get_ticket(
     ticket_id: int,
     db: Session = Depends(get_db),
 ):
-    # 1. Find the requested ticket.
     ticket = db.get(Ticket, ticket_id)
 
     if ticket is None:
@@ -134,7 +187,6 @@ def get_ticket(
             detail="Ticket not found.",
         )
 
-    # 2. Return complete ticket information.
     return {
         "id": ticket.id,
         "email": ticket.email,
@@ -142,22 +194,21 @@ def get_ticket(
         "urgency": ticket.urgency,
         "sentiment": ticket.sentiment,
 
-        # AI-generated response information
+        # AI response information
         "rag_status": ticket.rag_status,
         "ai_draft": ticket.ai_draft,
         "rag_evidence": ticket.rag_evidence,
 
-        # Human review information
+        # Human review
         "review_status": ticket.review_status,
         "reviewed_response": ticket.reviewed_response,
 
-        # Ticket lifecycle information
+        # Lifecycle information
         "status": ticket.status,
         "created_at": ticket.created_at,
         "updated_at": ticket.updated_at,
         "resolved_at": ticket.resolved_at,
     }
-
 
 
 # --------------------------------------------------
@@ -178,11 +229,10 @@ def classify_customer_ticket(
         )
 
     try:
-        # 1. Classify the customer email.
+        # Step 1: Classify the customer ticket.
         result = classify_ticket(email)
 
-        # 2. Create a database record.
-        # PostgreSQL supplies the default lifecycle fields.
+        # Step 2: Create the database record.
         db_ticket = Ticket(
             email=email,
             category=result["category"],
@@ -190,12 +240,11 @@ def classify_customer_ticket(
             sentiment=result["sentiment"],
         )
 
-        # 3. Save the record to PostgreSQL.
+        # Step 3: Persist the ticket.
         db.add(db_ticket)
         db.commit()
         db.refresh(db_ticket)
 
-        # 4. Return the saved ticket.
         return {
             "id": db_ticket.id,
             "email": db_ticket.email,
@@ -234,7 +283,6 @@ def update_ticket_status(
     update: TicketStatusUpdate,
     db: Session = Depends(get_db),
 ):
-    # 1. Find the requested ticket.
     ticket = db.get(Ticket, ticket_id)
 
     if ticket is None:
@@ -243,7 +291,6 @@ def update_ticket_status(
             detail="Ticket not found.",
         )
 
-    # 2. Define allowed status transitions.
     allowed_transitions = {
         "new": ["open"],
         "open": [
@@ -270,11 +317,10 @@ def update_ticket_status(
     current_status = ticket.status
     new_status = update.status
 
-    # 3. Allow repeated requests without modifying the ticket.
+    # Idempotent request: no update required.
     if current_status == new_status:
         pass
 
-    # 4. Validate the requested transition.
     elif new_status not in allowed_transitions[current_status]:
         raise HTTPException(
             status_code=409,
@@ -286,21 +332,17 @@ def update_ticket_status(
 
     else:
         try:
-            # 5. Update the ticket status.
             ticket.status = new_status
 
-            # Record the time when the ticket is resolved.
             if new_status == "resolved":
                 ticket.resolved_at = func.current_timestamp()
 
-            # Clear resolution time when reopening.
             elif (
                 current_status == "resolved"
                 and new_status == "open"
             ):
                 ticket.resolved_at = None
 
-            # 6. Save the changes.
             db.commit()
             db.refresh(ticket)
 
@@ -311,7 +353,6 @@ def update_ticket_status(
                 detail="Failed to update ticket status.",
             )
 
-    # 7. Return the ticket information.
     return {
         "id": ticket.id,
         "email": ticket.email,
@@ -326,9 +367,8 @@ def update_ticket_status(
     }
 
 
-
 # --------------------------------------------------
-# GENERATE AND SAVE AI RESPONSE DRAFT
+# HYBRID RAG DRAFT GENERATION
 # --------------------------------------------------
 
 @app.post("/tickets/{ticket_id}/generate-draft")
@@ -336,7 +376,19 @@ def generate_ticket_draft(
     ticket_id: int,
     db: Session = Depends(get_db),
 ):
-    # 1. Find the ticket.
+    """
+    Generate and save an AI-assisted response draft.
+
+    Workflow:
+    1. Retrieve ticket from PostgreSQL.
+    2. Check review status.
+    3. Run hybrid FAQ retrieval.
+    4. Filter and adapt retrieved evidence.
+    5. Generate an Ollama response.
+    6. Save the draft or escalation result.
+    """
+
+    # Step 1: Find the ticket.
     ticket = db.get(Ticket, ticket_id)
 
     if ticket is None:
@@ -345,23 +397,69 @@ def generate_ticket_draft(
             detail="Ticket not found.",
         )
 
-    # 2. Prevent overwriting a reviewed response.
+    # Step 2: Protect completed reviews.
     if ticket.review_status in ("approved", "rejected"):
         raise HTTPException(
             status_code=409,
             detail="This ticket has already been reviewed.",
         )
 
-    # 3. Retrieve FAQ evidence and generate a draft.
-    try:
-        retriever = FAQRetriever()
+    # Mandatory escalation check.
+    # Critical tickets must not reach RAG generation.
 
-        retrieval_results = retriever.retrieve(
+    escalation = evaluate_escalation(
+        email=ticket.email,
+        urgency=ticket.urgency,
+    )
+
+    if escalation["requires_escalation"]:
+        try:
+            ticket.ai_draft = None
+            ticket.rag_status = "escalation_required"
+            ticket.rag_evidence = []
+
+            db.commit()
+            db.refresh(ticket)
+
+        except SQLAlchemyError:
+            db.rollback()
+            raise HTTPException(
+                status_code=500,
+                detail="Failed to save escalation decision.",
+            )
+
+        return {
+            "ticket_id": ticket.id,
+            "category": ticket.category,
+            "urgency": ticket.urgency,
+            "rag_status": ticket.rag_status,
+            "draft": None,
+            "reason": escalation["reason"],
+            "evidence": [],
+            "review_status": ticket.review_status,
+        }
+
+    # Step 3: Hybrid retrieval and response generation.
+    try:
+        retriever = get_hybrid_retriever()
+
+        hybrid_results = retriever.retrieve(
             query=ticket.email,
-            top_k=3,
+            top_k=5,
+            candidate_k=10,
         )
 
-        generator = SupportResponseGenerator()
+        # Step 4: Convert hybrid results to the
+        # existing generator-compatible format.
+        adapter = get_retrieval_adapter()
+
+        retrieval_results = adapter.adapt(
+            hybrid_results
+        )
+
+        # Step 5: Generate a grounded draft
+        # or an insufficient-evidence escalation.
+        generator = get_response_generator()
 
         response = generator.generate(
             ticket=ticket.email,
@@ -371,10 +469,13 @@ def generate_ticket_draft(
     except Exception:
         raise HTTPException(
             status_code=503,
-            detail="AI response generation is temporarily unavailable.",
+            detail=(
+                "AI response generation is "
+                "temporarily unavailable."
+            ),
         )
 
-    # 4. Save the AI result to PostgreSQL.
+    # Step 6: Persist the result.
     try:
         ticket.ai_draft = response["draft"]
         ticket.rag_status = response["status"]
@@ -390,7 +491,6 @@ def generate_ticket_draft(
             detail="Failed to save the AI response.",
         )
 
-    # 5. Return the saved result.
     return {
         "ticket_id": ticket.id,
         "category": ticket.category,
@@ -428,14 +528,16 @@ def review_ticket(
         )
 
     if review.action == "approve":
-        if ticket.rag_status != "draft_generated" or not ticket.ai_draft:
+
+        if (
+            ticket.rag_status != "draft_generated"
+            or not ticket.ai_draft
+        ):
             raise HTTPException(
                 status_code=409,
                 detail="No AI draft is available for approval.",
             )
 
-        # An agent may approve the original draft
-        # or provide an edited version.
         final_response = (
             review.response.strip()
             if review.response is not None
@@ -473,5 +575,3 @@ def review_ticket(
         "reviewed_response": ticket.reviewed_response,
         "status": ticket.status,
     }
-
-

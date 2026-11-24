@@ -9,9 +9,8 @@ def test_index_documents(tmp_path):
 
     indexed_count = retriever.index_documents()
 
-    assert indexed_count == 18
-    assert retriever.vector_store.count() == 18
-
+    assert indexed_count == 120
+    assert retriever.vector_store.count() == 120
 
 def test_retrieve_duplicate_payment(tmp_path):
     retriever = FAQRetriever(

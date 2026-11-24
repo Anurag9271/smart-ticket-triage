@@ -319,3 +319,258 @@ def test_same_status_update_is_idempotent():
     assert response.json()["status"] == "new"
 
     fake_db.commit.assert_not_called()
+
+
+
+
+# --------------------------------------------------
+# ESCALATION AND HYBRID RAG API TESTS
+# --------------------------------------------------
+
+def create_rag_test_ticket(
+    email,
+    urgency="medium",
+    category="account",
+):
+    """Create a ticket suitable for draft-generation tests."""
+
+    ticket = create_fake_ticket(status="new")
+
+    ticket.email = email
+    ticket.urgency = urgency
+    ticket.category = category
+
+    ticket.rag_status = None
+    ticket.ai_draft = None
+    ticket.rag_evidence = []
+    ticket.reviewed_response = None
+
+    return ticket
+
+
+def make_rag_request(ticket):
+    """
+    Create a mocked database dependency for
+    the generate-draft endpoint.
+    """
+
+    fake_db = MagicMock()
+    fake_db.get.return_value = ticket
+
+    def override_get_db():
+        yield fake_db
+
+    main.app.dependency_overrides[get_db] = override_get_db
+
+    try:
+        response = client.post(
+            f"/tickets/{ticket.id}/generate-draft"
+        )
+    finally:
+        main.app.dependency_overrides.pop(get_db, None)
+
+    return response, fake_db
+
+
+def test_security_ticket_escalates_without_rag(monkeypatch):
+    """
+    Security incidents must escalate before
+    hybrid retrieval or Ollama generation.
+    """
+
+    ticket = create_rag_test_ticket(
+        email=(
+            "Someone accessed my account "
+            "without permission."
+        ),
+        urgency="medium",
+    )
+
+    retriever_mock = MagicMock(
+        side_effect=AssertionError(
+            "Hybrid retrieval must not run."
+        )
+    )
+
+    generator_mock = MagicMock(
+        side_effect=AssertionError(
+            "Ollama must not run."
+        )
+    )
+
+    monkeypatch.setattr(
+        main,
+        "get_hybrid_retriever",
+        retriever_mock,
+    )
+
+    monkeypatch.setattr(
+        main,
+        "get_response_generator",
+        generator_mock,
+    )
+
+    response, fake_db = make_rag_request(ticket)
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["rag_status"] == "escalation_required"
+    assert data["draft"] is None
+    assert data["reason"] == "security_incident"
+    assert data["review_status"] == "pending"
+
+    retriever_mock.assert_not_called()
+    generator_mock.assert_not_called()
+
+    fake_db.commit.assert_called_once()
+
+
+def test_critical_outage_escalates_without_rag(monkeypatch):
+    """Critical outages must bypass AI generation."""
+
+    ticket = create_rag_test_ticket(
+        email="Our entire service is down.",
+        urgency="high",
+        category="technical",
+    )
+
+    retriever_mock = MagicMock()
+
+    monkeypatch.setattr(
+        main,
+        "get_hybrid_retriever",
+        retriever_mock,
+    )
+
+    response, fake_db = make_rag_request(ticket)
+
+    assert response.status_code == 200
+    assert response.json()["rag_status"] == "escalation_required"
+    assert response.json()["draft"] is None
+
+    retriever_mock.assert_not_called()
+    fake_db.commit.assert_called_once()
+
+
+def test_normal_billing_ticket_generates_draft(monkeypatch):
+    """
+    Routine tickets should use hybrid retrieval,
+    the adapter, and response generation.
+    """
+
+    ticket = create_rag_test_ticket(
+        email="I was charged twice for my subscription.",
+        urgency="medium",
+        category="billing",
+    )
+
+    hybrid_results = [
+        {
+            "id": "billing_faq.md_1",
+            "content": "Contact support about duplicate charges.",
+            "metadata": {
+                "source": "billing_faq.md",
+                "category": "billing",
+                "question": "How are duplicate charges handled?",
+            },
+            "distance": 0.17,
+            "rrf_score": 0.03,
+            "bm25_score": 5.0,
+            "sources": ["semantic", "bm25"],
+        }
+    ]
+
+    retriever = MagicMock()
+    retriever.retrieve.return_value = hybrid_results
+
+    generator = MagicMock()
+    generator.generate.return_value = {
+        "status": "draft_generated",
+        "draft": (
+            "Please contact support so we can "
+            "investigate the duplicate charge."
+        ),
+        "reason": None,
+        "evidence": [
+            {
+                "content": hybrid_results[0]["content"],
+                "source": "billing_faq.md",
+                "category": "billing",
+                "distance": 0.17,
+            }
+        ],
+    }
+
+    monkeypatch.setattr(
+        main,
+        "get_hybrid_retriever",
+        lambda: retriever,
+    )
+
+    monkeypatch.setattr(
+        main,
+        "get_response_generator",
+        lambda: generator,
+    )
+
+    response, fake_db = make_rag_request(ticket)
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["rag_status"] == "draft_generated"
+    assert data["draft"] is not None
+    assert data["review_status"] == "pending"
+
+    retriever.retrieve.assert_called_once_with(
+        query=ticket.email,
+        top_k=5,
+        candidate_k=10,
+    )
+
+    generator.generate.assert_called_once()
+
+    generation_args = generator.generate.call_args.kwargs
+
+    assert generation_args["retrieval_results"]["ids"] == [
+        ["billing_faq.md_1"]
+    ]
+
+    fake_db.commit.assert_called_once()
+
+
+def test_escalated_ticket_cannot_be_approved():
+    """
+    An escalated ticket without an AI draft
+    must not be approved as a generated response.
+    """
+
+    ticket = create_rag_test_ticket(
+        email="Our entire service is down.",
+        urgency="high",
+        category="technical",
+    )
+
+    ticket.rag_status = "escalation_required"
+
+    fake_db = MagicMock()
+    fake_db.get.return_value = ticket
+
+    def override_get_db():
+        yield fake_db
+
+    main.app.dependency_overrides[get_db] = override_get_db
+
+    try:
+        response = client.patch(
+            f"/tickets/{ticket.id}/review",
+            json={"action": "approve"},
+        )
+    finally:
+        main.app.dependency_overrides.pop(get_db, None)
+
+    assert response.status_code == 409
+    fake_db.commit.assert_not_called()

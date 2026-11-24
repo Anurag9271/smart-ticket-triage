@@ -9,7 +9,7 @@ def test_ingestion_loads_all_faqs():
 
     chunks = ingestion.ingest()
 
-    assert len(chunks) == 18
+    assert len(chunks) == 120
 
 
 def test_chunk_contains_question_and_answer():
@@ -55,5 +55,8 @@ def test_faq_categories():
     assert categories == {
         "billing",
         "account",
-        "technical"
+        "technical",
+        "product",
+        "integrations",
+        "privacy",
     }
