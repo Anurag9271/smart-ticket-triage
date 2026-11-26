@@ -1,8 +1,11 @@
 
+import os
+import secrets
 from functools import lru_cache
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Security, status
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
@@ -67,10 +70,37 @@ def get_response_generator():
     """
     Reuse the Ollama response generator configuration.
     """
+    base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+    model_name = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
     return SupportResponseGenerator(
-        model_name="llama3.2:3b",
+        model_name=model_name,
+        base_url=base_url,
         max_distance=0.45,
     )
+
+
+# --------------------------------------------------
+# SECURITY & AUTHENTICATION
+# --------------------------------------------------
+
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+def verify_api_key(
+    api_key: str | None = Security(api_key_header),
+) -> str | None:
+    """
+    Validate the X-API-Key header against the configured API_KEY environment variable.
+    If API_KEY is set, requests without a valid matching key are rejected.
+    """
+    expected_key = os.getenv("API_KEY")
+    if expected_key:
+        if not api_key or not secrets.compare_digest(api_key, expected_key):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid or missing API Key.",
+            )
+    return api_key
 
 
 # --------------------------------------------------
@@ -126,7 +156,7 @@ def health_check():
 # LIST TICKETS
 # --------------------------------------------------
 
-@app.get("/tickets")
+@app.get("/tickets", dependencies=[Depends(verify_api_key)])
 def list_tickets(
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
@@ -174,7 +204,7 @@ def list_tickets(
 # GET SINGLE TICKET DETAILS
 # --------------------------------------------------
 
-@app.get("/tickets/{ticket_id}")
+@app.get("/tickets/{ticket_id}", dependencies=[Depends(verify_api_key)])
 def get_ticket(
     ticket_id: int,
     db: Session = Depends(get_db),
@@ -215,7 +245,7 @@ def get_ticket(
 # CLASSIFY AND CREATE TICKET
 # --------------------------------------------------
 
-@app.post("/tickets/classify", status_code=201)
+@app.post("/tickets/classify", status_code=201, dependencies=[Depends(verify_api_key)])
 def classify_customer_ticket(
     ticket: TicketRequest,
     db: Session = Depends(get_db),
@@ -277,7 +307,7 @@ def classify_customer_ticket(
 # TICKET LIFECYCLE MANAGEMENT
 # --------------------------------------------------
 
-@app.patch("/tickets/{ticket_id}/status")
+@app.patch("/tickets/{ticket_id}/status", dependencies=[Depends(verify_api_key)])
 def update_ticket_status(
     ticket_id: int,
     update: TicketStatusUpdate,
@@ -371,7 +401,7 @@ def update_ticket_status(
 # HYBRID RAG DRAFT GENERATION
 # --------------------------------------------------
 
-@app.post("/tickets/{ticket_id}/generate-draft")
+@app.post("/tickets/{ticket_id}/generate-draft", dependencies=[Depends(verify_api_key)])
 def generate_ticket_draft(
     ticket_id: int,
     db: Session = Depends(get_db),
@@ -507,7 +537,7 @@ def generate_ticket_draft(
 # SUPPORT AGENT REVIEW
 # --------------------------------------------------
 
-@app.patch("/tickets/{ticket_id}/review")
+@app.patch("/tickets/{ticket_id}/review", dependencies=[Depends(verify_api_key)])
 def review_ticket(
     ticket_id: int,
     review: TicketReviewRequest,

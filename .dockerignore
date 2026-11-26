@@ -1,0 +1,24 @@
+# Virtual environment and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pytest_cache/
+.coverage
+htmlcov/
+
+# Version control
+.git/
+.gitignore
+
+# Environment and sensitive data
+.env
+*.log
+
+# Scratch scripts and temporary files
+scratch/
+.idea/
+.vscode/
+
+# Postponed feature branches / temporary exports
+.postponed_features/

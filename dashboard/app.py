@@ -6,6 +6,7 @@ import streamlit as st
 
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
+API_KEY = os.getenv("API_KEY", "").strip()
 
 st.set_page_config(
     page_title="NovaDesk Support Dashboard",
@@ -16,11 +17,16 @@ st.set_page_config(
 
 def api_request(method, endpoint, **kwargs):
     """Send a request to the FastAPI backend."""
+    headers = kwargs.pop("headers", {})
+    if API_KEY:
+        headers["X-API-Key"] = API_KEY
+
     try:
         with httpx.Client(timeout=180.0) as client:
             response = client.request(
                 method,
                 f"{API_URL}{endpoint}",
+                headers=headers,
                 **kwargs,
             )
             response.raise_for_status()

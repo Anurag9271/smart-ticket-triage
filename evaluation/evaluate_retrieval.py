@@ -1,8 +1,15 @@
 
 import json
+import sys
+import time
 from pathlib import Path
 
+# Add project root to path for standalone execution
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from rag.retriever import FAQRetriever
+from rag.hybrid_retriever import HybridFAQRetriever
+from rag.retrieval_adapter import HybridRetrievalAdapter
 from evaluation.metrics import (
     precision_at_k,
     recall_at_k,
@@ -23,6 +30,14 @@ def normalize_faq_id(metadata: dict) -> str:
     faq_number = metadata["faq_number"]
 
     return f"{source}_{faq_number}"
+
+
+def reciprocal_rank_at_k(retrieved_ids, relevant_ids, k=TOP_K):
+    relevant = set(relevant_ids)
+    for rank, doc_id in enumerate(retrieved_ids[:k], start=1):
+        if doc_id in relevant:
+            return 1.0 / rank
+    return 0.0
 
 
 def evaluate_retrieval():
@@ -187,5 +202,135 @@ def evaluate_retrieval():
     )
 
 
+def compare_retrieval_methods():
+    with DATASET_PATH.open("r", encoding="utf-8") as file:
+        dataset = json.load(file)
+
+    semantic_retriever = FAQRetriever()
+    hybrid_retriever = HybridFAQRetriever()
+    adapter = HybridRetrievalAdapter(max_distance=MAX_DISTANCE)
+
+    methods = ["BM25", "Semantic", "Hybrid (RRF)"]
+    results = {
+        m: {
+            "hit1": [],
+            "hit3": [],
+            "recall3": [],
+            "precision3": [],
+            "mrr": [],
+            "latencies": [],
+            "accepted_chunks": 0,
+            "relevant_accepted": 0,
+            "irrelevant_accepted": 0,
+            "unanswerable_total": 0,
+            "unanswerable_rejected": 0,
+            "unanswerable_accepted": 0,
+        }
+        for m in methods
+    }
+
+    for record in dataset:
+        query = record["ticket"]
+        expected_ids = record["relevant_faq_ids"]
+        expected_set = set(expected_ids)
+        is_answerable = record.get("answerable", bool(expected_ids))
+
+        # 1. BM25
+        t0 = time.perf_counter()
+        bm25_raw = hybrid_retriever._bm25_search(query, top_k=TOP_K)
+        t_bm25 = (time.perf_counter() - t0) * 1000
+        bm25_ids = [normalize_faq_id(c["metadata"]) for c in bm25_raw]
+
+        # 2. Semantic
+        t0 = time.perf_counter()
+        sem_raw = semantic_retriever.retrieve(query=query, top_k=TOP_K)
+        t_sem = (time.perf_counter() - t0) * 1000
+        sem_ids = [normalize_faq_id(m) for m in sem_raw["metadatas"][0]]
+        sem_dists = sem_raw["distances"][0]
+
+        # 3. Hybrid
+        t0 = time.perf_counter()
+        hyb_raw = hybrid_retriever.retrieve(query=query, top_k=TOP_K)
+        t_hyb = (time.perf_counter() - t0) * 1000
+        hyb_ids = [normalize_faq_id(c["metadata"]) for c in hyb_raw]
+        hyb_adapted = adapter.adapt(hyb_raw)
+        hyb_accepted_ids = [normalize_faq_id(m) for m in hyb_adapted["metadatas"][0]]
+
+        method_runs = [
+            ("BM25", bm25_ids, t_bm25, None),
+            ("Semantic", sem_ids, t_sem, [
+                faq_id for faq_id, d in zip(sem_ids, sem_dists) if d <= MAX_DISTANCE
+            ]),
+            ("Hybrid (RRF)", hyb_ids, t_hyb, hyb_accepted_ids),
+        ]
+
+        for name, retrieved, latency, accepted in method_runs:
+            res = results[name]
+            res["latencies"].append(latency)
+
+            if is_answerable:
+                res["hit1"].append(hit_rate_at_k(retrieved, expected_ids, 1))
+                res["hit3"].append(hit_rate_at_k(retrieved, expected_ids, 3))
+                res["recall3"].append(recall_at_k(retrieved, expected_ids, TOP_K))
+                res["precision3"].append(precision_at_k(retrieved, expected_ids, TOP_K))
+                res["mrr"].append(reciprocal_rank_at_k(retrieved, expected_ids, TOP_K))
+
+            if accepted is not None:
+                res["accepted_chunks"] += len(accepted)
+                res["relevant_accepted"] += sum(fid in expected_set for fid in accepted)
+                res["irrelevant_accepted"] += sum(fid not in expected_set for fid in accepted)
+
+                if not is_answerable:
+                    res["unanswerable_total"] += 1
+                    if len(accepted) == 0:
+                        res["unanswerable_rejected"] += 1
+                    else:
+                        res["unanswerable_accepted"] += 1
+
+    print("\n" + "=" * 65)
+    print("       RETRIEVAL METHODS COMPARISON (BM25 vs Semantic vs Hybrid)")
+    print("=" * 65)
+    header = f"{'Metric':<25} | {'BM25':<10} | {'Semantic':<10} | {'Hybrid (RRF)':<12}"
+    print(header)
+    print("-" * len(header))
+
+    for metric_name, key in [
+        ("Hit Rate@1", "hit1"),
+        ("Hit Rate@3", "hit3"),
+        ("Recall@3", "recall3"),
+        ("Precision@3", "precision3"),
+        ("MRR@3", "mrr"),
+    ]:
+        row = [f"{metric_name:<25}"]
+        for m in methods:
+            vals = results[m][key]
+            avg = sum(vals) / len(vals) if vals else 0.0
+            row.append(f"{avg:<10.4f}")
+        print(" | ".join(row))
+
+    lat_row = [f"{'Avg Latency (ms)':<25}"]
+    for m in methods:
+        avg_lat = sum(results[m]["latencies"]) / len(results[m]["latencies"])
+        lat_row.append(f"{avg_lat:<10.2f}")
+    print(" | ".join(lat_row))
+
+    print("\n" + "=" * 65)
+    print("                   EVIDENCE FILTERING & SAFETY")
+    print("=" * 65)
+    for m in ["Semantic", "Hybrid (RRF)"]:
+        r = results[m]
+        prec = (r["relevant_accepted"] / r["accepted_chunks"]) if r["accepted_chunks"] > 0 else 0.0
+        print(f"\n--- {m} ---")
+        print(f"Accepted chunks (distance <= {MAX_DISTANCE}): {r['accepted_chunks']}")
+        print(f"Relevant accepted: {r['relevant_accepted']}")
+        print(f"Irrelevant accepted: {r['irrelevant_accepted']}")
+        print(f"Accepted evidence precision: {prec:.4f}")
+        if r['unanswerable_total']:
+            print(f"Unanswerable queries (total {r['unanswerable_total']}):")
+            print(f"  - Correctly rejected: {r['unanswerable_rejected']} / {r['unanswerable_total']} ({r['unanswerable_rejected']/r['unanswerable_total']*100:.1f}%)")
+            print(f"  - Falsely accepted:    {r['unanswerable_accepted']} / {r['unanswerable_total']} ({r['unanswerable_accepted']/r['unanswerable_total']*100:.1f}%)")
+
+
 if __name__ == "__main__":
-    evaluate_retrieval()
+    compare_retrieval_methods()
+
