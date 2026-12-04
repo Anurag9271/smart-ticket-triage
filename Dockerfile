@@ -3,7 +3,9 @@ FROM python:3.12-slim
 # Prevent Python from writing .pyc files and enable unbuffered stdout/stderr
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app
+    PYTHONPATH=/app \
+    HF_HOME=/app/.cache/huggingface \
+    HF_HUB_DISABLE_SYMLINKS_WARNING=1
 
 WORKDIR /app
 
@@ -18,6 +20,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application source code
 COPY . .
+
+# Ensure persistent volume mount directories exist
+RUN mkdir -p /app/data/chroma_db /app/.cache/huggingface
 
 # Expose default ports (8000 for FastAPI, 8501 for Streamlit)
 EXPOSE 8000 8501

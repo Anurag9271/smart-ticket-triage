@@ -324,7 +324,7 @@ def test_same_status_update_is_idempotent():
 
 
 # --------------------------------------------------
-# ESCALATION AND HYBRID RAG API TESTS
+# ESCALATION AND HYBRID RAG SERVICE & API TESTS
 # --------------------------------------------------
 
 def create_rag_test_ticket(
@@ -340,6 +340,8 @@ def create_rag_test_ticket(
     ticket.urgency = urgency
     ticket.category = category
 
+    ticket.queue_status = "not_queued"
+    ticket.base_priority = None
     ticket.rag_status = None
     ticket.ai_draft = None
     ticket.rag_evidence = []
@@ -372,99 +374,154 @@ def make_rag_request(ticket):
     return response, fake_db
 
 
-def test_security_ticket_escalates_without_rag(monkeypatch):
+def test_generate_draft_enqueues_unprocessed_ticket():
     """
-    Security incidents must escalate before
-    hybrid retrieval or Ollama generation.
+    Calling generate-draft on an unqueued ticket enqueues it for background processing.
     """
-
     ticket = create_rag_test_ticket(
-        email=(
-            "Someone accessed my account "
-            "without permission."
-        ),
-        urgency="medium",
-    )
-
-    retriever_mock = MagicMock(
-        side_effect=AssertionError(
-            "Hybrid retrieval must not run."
-        )
-    )
-
-    generator_mock = MagicMock(
-        side_effect=AssertionError(
-            "Ollama must not run."
-        )
-    )
-
-    monkeypatch.setattr(
-        main,
-        "get_hybrid_retriever",
-        retriever_mock,
-    )
-
-    monkeypatch.setattr(
-        main,
-        "get_response_generator",
-        generator_mock,
-    )
-
-    response, fake_db = make_rag_request(ticket)
-
-    assert response.status_code == 200
-
-    data = response.json()
-
-    assert data["rag_status"] == "escalation_required"
-    assert data["draft"] is None
-    assert data["reason"] == "security_incident"
-    assert data["review_status"] == "pending"
-
-    retriever_mock.assert_not_called()
-    generator_mock.assert_not_called()
-
-    fake_db.commit.assert_called_once()
-
-
-def test_critical_outage_escalates_without_rag(monkeypatch):
-    """Critical outages must bypass AI generation."""
-
-    ticket = create_rag_test_ticket(
-        email="Our entire service is down.",
-        urgency="high",
-        category="technical",
-    )
-
-    retriever_mock = MagicMock()
-
-    monkeypatch.setattr(
-        main,
-        "get_hybrid_retriever",
-        retriever_mock,
-    )
-
-    response, fake_db = make_rag_request(ticket)
-
-    assert response.status_code == 200
-    assert response.json()["rag_status"] == "escalation_required"
-    assert response.json()["draft"] is None
-
-    retriever_mock.assert_not_called()
-    fake_db.commit.assert_called_once()
-
-
-def test_normal_billing_ticket_generates_draft(monkeypatch):
-    """
-    Routine tickets should use hybrid retrieval,
-    the adapter, and response generation.
-    """
-
-    ticket = create_rag_test_ticket(
-        email="I was charged twice for my subscription.",
+        email="I need assistance with my monthly invoice.",
         urgency="medium",
         category="billing",
     )
+    ticket.queue_status = "not_queued"
+
+    response, fake_db = make_rag_request(ticket)
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["ticket_id"] == ticket.id
+    assert data["queue_status"] == "queued"
+    assert "queued for background AI response generation" in data["message"]
+    fake_db.commit.assert_called_once()
+
+
+def test_generate_draft_idempotent_when_completed():
+    """
+    Calling generate-draft on an already completed ticket returns existing draft.
+    """
+    ticket = create_rag_test_ticket(
+        email="I was charged twice.",
+        urgency="medium",
+        category="billing",
+    )
+    ticket.queue_status = "completed"
+    ticket.rag_status = "draft_generated"
+    ticket.ai_draft = "Refund initiated."
+    ticket.rag_evidence = [{"source": "faq.md"}]
+
+    response, fake_db = make_rag_request(ticket)
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["queue_status"] == "completed"
+    assert data["draft"] == "Refund initiated."
+    fake_db.commit.assert_not_called()
+
+
+def test_generate_draft_idempotent_when_escalated():
+    """
+    Calling generate-draft on an escalated ticket returns escalation status.
+    """
+    ticket = create_rag_test_ticket(
+        email="Unauthorized transaction detected.",
+        urgency="high",
+        category="billing",
+    )
+    ticket.queue_status = "escalated"
+    ticket.rag_status = "escalation_required"
+    ticket.ai_draft = None
+
+    response, fake_db = make_rag_request(ticket)
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["queue_status"] == "escalated"
+    assert data["rag_status"] == "escalation_required"
+    assert data["draft"] is None
+    fake_db.commit.assert_not_called()
+
+
+def test_generate_draft_reports_active_processing():
+    """
+    Calling generate-draft while queued or processing returns active notification.
+    """
+    ticket = create_rag_test_ticket(
+        email="Pending request.",
+        urgency="low",
+    )
+    ticket.queue_status = "processing"
+
+    response, fake_db = make_rag_request(ticket)
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["queue_status"] == "processing"
+    assert "currently queued or being processed" in data["message"]
+    fake_db.commit.assert_not_called()
+
+
+def test_security_ticket_escalates_without_rag_service(monkeypatch):
+    """
+    Security incidents must be flagged for specialist escalation and receive a
+    safety-constrained acknowledgment draft without running hybrid retrieval.
+    """
+    import services.ticket_service as ts
+
+    retriever_mock = MagicMock(
+        side_effect=AssertionError("Hybrid retrieval must not run.")
+    )
+    generator_mock = MagicMock()
+    generator_mock.generate_constrained_acknowledgment.return_value = None
+
+    monkeypatch.setattr(ts, "get_hybrid_retriever", retriever_mock)
+    monkeypatch.setattr(ts, "get_response_generator", lambda: generator_mock)
+
+    result = ts.execute_rag_pipeline(
+        email="Someone accessed my account without permission.",
+        urgency="high",
+    )
+
+    assert result["requires_escalation"] is True
+    assert result["escalation_reason"] == "security_incident"
+    assert result["response_strategy"] == "safety_constrained"
+    assert result["draft"] is not None
+    assert "specialist review" in result["draft"].lower()
+
+    retriever_mock.assert_not_called()
+
+
+def test_critical_outage_escalates_without_rag_service(monkeypatch):
+    """Critical outages must flag specialist escalation and generate safe acknowledgment."""
+    import services.ticket_service as ts
+
+    retriever_mock = MagicMock(
+        side_effect=AssertionError("Hybrid retrieval must not run.")
+    )
+    generator_mock = MagicMock()
+    generator_mock.generate_constrained_acknowledgment.return_value = None
+    monkeypatch.setattr(ts, "get_hybrid_retriever", retriever_mock)
+    monkeypatch.setattr(ts, "get_response_generator", lambda: generator_mock)
+
+    result = ts.execute_rag_pipeline(
+        email="Our entire service is down.",
+        urgency="high",
+    )
+
+    assert result["requires_escalation"] is True
+    assert result["escalation_reason"] == "critical_outage"
+    assert result["response_strategy"] == "safety_constrained"
+    assert result["draft"] is not None
+    assert "technical review" in result["draft"].lower()
+
+    retriever_mock.assert_not_called()
+
+
+def test_normal_billing_ticket_generates_draft_service(monkeypatch):
+    """
+    Routine tickets should use hybrid retrieval,
+    the adapter, and response generation in execute_rag_pipeline.
+    """
+    import services.ticket_service as ts
 
     hybrid_results = [
         {
@@ -488,10 +545,7 @@ def test_normal_billing_ticket_generates_draft(monkeypatch):
     generator = MagicMock()
     generator.generate.return_value = {
         "status": "draft_generated",
-        "draft": (
-            "Please contact support so we can "
-            "investigate the duplicate charge."
-        ),
+        "draft": "Please contact support so we can investigate the duplicate charge.",
         "reason": None,
         "evidence": [
             {
@@ -503,43 +557,25 @@ def test_normal_billing_ticket_generates_draft(monkeypatch):
         ],
     }
 
-    monkeypatch.setattr(
-        main,
-        "get_hybrid_retriever",
-        lambda: retriever,
+    monkeypatch.setattr(ts, "get_hybrid_retriever", lambda: retriever)
+    monkeypatch.setattr(ts, "get_response_generator", lambda: generator)
+
+    result = ts.execute_rag_pipeline(
+        email="I was charged twice for my subscription.",
+        urgency="medium",
     )
 
-    monkeypatch.setattr(
-        main,
-        "get_response_generator",
-        lambda: generator,
-    )
-
-    response, fake_db = make_rag_request(ticket)
-
-    assert response.status_code == 200
-
-    data = response.json()
-
-    assert data["rag_status"] == "draft_generated"
-    assert data["draft"] is not None
-    assert data["review_status"] == "pending"
+    assert result["is_escalated"] is False
+    assert result["rag_status"] == "draft_generated"
+    assert result["draft"] is not None
+    assert len(result["evidence"]) == 1
 
     retriever.retrieve.assert_called_once_with(
-        query=ticket.email,
+        query="I was charged twice for my subscription.",
         top_k=5,
         candidate_k=10,
     )
-
     generator.generate.assert_called_once()
-
-    generation_args = generator.generate.call_args.kwargs
-
-    assert generation_args["retrieval_results"]["ids"] == [
-        ["billing_faq.md_1"]
-    ]
-
-    fake_db.commit.assert_called_once()
 
 
 def test_escalated_ticket_cannot_be_approved():

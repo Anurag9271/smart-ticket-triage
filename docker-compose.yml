@@ -8,16 +8,17 @@ services:
       POSTGRES_USER: ${DB_USER:-ticket_app_user}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-smartticket}
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "${DOCKER_DB_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-ticket_app_user} -d ${DB_NAME:-smart_ticket_db}"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   backend:
+    image: smart-ticket-triage:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -35,34 +36,96 @@ services:
       API_KEY: ${API_KEY:-}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      HF_HOME: /app/.cache/huggingface
+      AGING_INTERVAL_SECONDS: ${AGING_INTERVAL_SECONDS:-30}
+      AGING_STEP_POINTS: ${AGING_STEP_POINTS:-5}
+      DEFAULT_MAX_ATTEMPTS: ${DEFAULT_MAX_ATTEMPTS:-3}
+      LOCK_TIMEOUT_SECONDS: ${LOCK_TIMEOUT_SECONDS:-300}
       PYTHONPATH: /app
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
       - "8000:8000"
     volumes:
-      - chroma_data:/app/data/chroma_db
+      - hf_cache:/app/.cache/huggingface
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  worker:
+    image: smart-ticket-triage:latest
+    pull_policy: never
+    container_name: ticket_triage_worker
+    restart: unless-stopped
+    stop_grace_period: 30s
+    command: ["python", "-m", "worker.ticket_worker"]
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-smart_ticket_db}
+      DB_USER: ${DB_USER:-ticket_app_user}
+      DB_PASSWORD: ${DB_PASSWORD:-smartticket}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      HF_HOME: /app/.cache/huggingface
+      AGING_INTERVAL_SECONDS: ${AGING_INTERVAL_SECONDS:-30}
+      AGING_STEP_POINTS: ${AGING_STEP_POINTS:-5}
+      DEFAULT_MAX_ATTEMPTS: ${DEFAULT_MAX_ATTEMPTS:-3}
+      LOCK_TIMEOUT_SECONDS: ${LOCK_TIMEOUT_SECONDS:-300}
+      WORKER_POLL_INTERVAL: ${WORKER_POLL_INTERVAL:-1.0}
+      WORKER_LEASE_TIMEOUT: ${WORKER_LEASE_TIMEOUT:-120}
+      WORKER_HEARTBEAT_INTERVAL: ${WORKER_HEARTBEAT_INTERVAL:-15}
+      WORKER_BASE_RETRY_DELAY: ${WORKER_BASE_RETRY_DELAY:-5}
+      PYTHONPATH: /app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - chroma_data:/app/data/chroma_db
+      - hf_cache:/app/.cache/huggingface
+    depends_on:
+      db:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib, sys; sys.exit(0 if any('worker.ticket_worker' in p.read_text(errors='ignore') for p in pathlib.Path('/proc').glob('[0-9]*/cmdline')) else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   dashboard:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: smart-ticket-triage:latest
+    pull_policy: never
     container_name: ticket_triage_dashboard
     restart: unless-stopped
-    command: ["streamlit", "run", "dashboard/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
     environment:
       API_URL: http://backend:8000
       API_KEY: ${API_KEY:-}
+      PYTHONPATH: /app
     ports:
       - "8501:8501"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
 
 volumes:
   postgres_data:
     name: ticket_triage_postgres_data
   chroma_data:
     name: ticket_triage_chroma_data
+  hf_cache:
+    name: ticket_triage_hf_cache

@@ -3,9 +3,12 @@ from datetime import datetime
 
 from sqlalchemy import (
     BigInteger,
+    Boolean,
     CheckConstraint,
     DateTime,
     Identity,
+    Index,
+    Integer,
     String,
     Text,
     func,
@@ -38,12 +41,43 @@ class Ticket(Base):
             "status IN ('new', 'open', 'in_progress', "
             "'waiting_customer', 'resolved', 'closed')"
         ),
+        CheckConstraint(
+            "queue_status IN ('not_queued', 'queued', 'processing', 'completed', 'escalated', 'failed')",
+            name="check_ticket_queue_status",
+        ),
+        CheckConstraint(
+            "response_strategy IS NULL OR response_strategy IN ('standard_rag', 'safety_constrained', 'fallback')",
+            name="check_ticket_response_strategy",
+        ),
+        CheckConstraint(
+            "draft_origin IS NULL OR draft_origin IN ('llm', 'template')",
+            name="check_ticket_draft_origin",
+        ),
+        Index(
+            "idx_tickets_queue_claim",
+            "queue_status",
+            "next_retry_at",
+            "base_priority",
+            "queued_at",
+            postgresql_where="queue_status = 'queued'",
+        ),
+        Index(
+            "idx_tickets_idempotency_key",
+            "idempotency_key",
+            unique=True,
+            postgresql_where="idempotency_key IS NOT NULL",
+        ),
     )
 
     id: Mapped[int] = mapped_column(
         BigInteger,
         Identity(always=True),
         primary_key=True,
+    )
+
+    idempotency_key: Mapped[str | None] = mapped_column(
+        String(64),
+        nullable=True,
     )
 
     email: Mapped[str] = mapped_column(
@@ -117,6 +151,91 @@ class Ticket(Base):
     )
 
     reviewed_response: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    requires_escalation: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        server_default="false",
+    )
+
+    escalation_reason: Mapped[str | None] = mapped_column(
+        String(50),
+        nullable=True,
+    )
+
+    response_strategy: Mapped[str | None] = mapped_column(
+        String(30),
+        nullable=True,
+    )
+
+    draft_origin: Mapped[str | None] = mapped_column(
+        String(20),
+        nullable=True,
+    )
+
+    # --------------------------------------------------
+    # PRIORITY QUEUE & AUTOMATED PROCESSING
+    # --------------------------------------------------
+
+    queue_status: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        server_default="not_queued",
+        index=True,
+    )
+
+    base_priority: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        server_default="10",
+    )
+
+    queued_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    processing_started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    processing_completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    attempts: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        server_default="0",
+    )
+
+    max_attempts: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        server_default="3",
+    )
+
+    locked_by: Mapped[str | None] = mapped_column(
+        String(50),
+        nullable=True,
+    )
+
+    locked_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    next_retry_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    last_error: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
     )

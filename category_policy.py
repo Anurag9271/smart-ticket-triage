@@ -1,8 +1,51 @@
 
+from domain_policy import is_clearly_out_of_scope
+from outage_policy import detect_critical_outage
+
+
 def apply_category_policy(email: str, predicted_category: str) -> str:
-    """Apply transparent rules to clear technical issues and feedback."""
+    """Apply transparent rules to clear account, outage, technical, and out-of-scope tickets."""
 
     text = email.lower().strip()
+
+    # Clearly unrelated general knowledge / programming tutorial inquiries belong in 'other'
+    if is_clearly_out_of_scope(email):
+        return "other"
+
+    # Clear account security, takeover and access signals
+    account_signals = [
+        "account takeover",
+        "account was hacked",
+        "account got hacked",
+        "account has been hacked",
+        "hacked my account",
+        "hacked account",
+        "compromised account",
+        "compromised credentials",
+        "compromised my credentials",
+        "credentials compromised",
+        "compromised",
+        "unauthorized access",
+        "someone accessed my account",
+        "someone logged into my account",
+        "logged into my profile",
+        "logged into my account",
+        "locked out of my account",
+        "locked out",
+        "account is locked",
+        "reset password",
+        "reset my password",
+        "change my password",
+        "recovery email",
+        "recovery email changed",
+    ]
+
+    if any(signal in text for signal in account_signals):
+        return "account"
+
+    # Active critical service/production outages belong in technical
+    if detect_critical_outage(email)["is_critical_outage"]:
+        return "technical"
 
     # Clear technical failure signals
     technical_signals = [

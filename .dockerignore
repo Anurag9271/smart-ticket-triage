@@ -15,8 +15,19 @@ htmlcov/
 .env
 *.log
 
-# Scratch scripts and temporary files
+# Local database, backups, and runtime caches (volumes handle container persistence)
+data/chroma_db/
+data/backups/
+data/*.json
+data/*.sql
+models/*
+!models/.gitkeep
+*.sqlite3
+*.db
+
+# Scratch scripts, compose files, and IDE files
 scratch/
+docker-compose*.yml
 .idea/
 .vscode/
 

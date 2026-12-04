@@ -1,30 +1,16 @@
-import re
+"""
+Mandatory escalation policy.
 
+Determines whether a ticket requires mandatory human escalation,
+bypassing AI draft generation.
+"""
+
+import re
+from outage_policy import CRITICAL_OUTAGE_PATTERNS, detect_critical_outage
+from security_policy import detect_security_incident
 
 ESCALATION_RULES = {
-    "security_incident": [
-        r"\bsecurity breach\b",
-        r"\bdata breach\b",
-        r"\baccount (?:was |has been )?hacked\b",
-        r"\bunauthorized (?:access|login|sign[\s-]?in)\b",
-        r"\bsomeone (?:else )?(?:accessed|logged into|took over) my account\b",
-        r"\bsuspicious (?:login|sign[\s-]?in|account activity)\b",
-        r"\bsomeone (?:else )?accessed my account without permission\b",
-    ],
-    "suspected_fraud": [
-        r"\bfraudulent (?:transaction|payment|charge)\b",
-        r"\b(?:payment|charge|transaction) (?:was )?not authorized\b",
-        r"\b(?:unauthorized|unrecognized) (?:transaction|payment|charge)\b",
-        r"\bsomeone used my (?:card|payment method) without permission\b",
-    ],
-    "critical_outage": [
-        r"\bentire service is down\b",
-        r"\bproduction is down\b",
-        r"\ball users are blocked\b",
-        r"\bcritical service is unavailable\b",
-        r"\bessential work has stopped\b",
-        r"\b(?:system|service) (?:is )?down for (?:all|everyone)\b",
-    ],
+    "critical_outage": CRITICAL_OUTAGE_PATTERNS,
 }
 
 
@@ -36,31 +22,33 @@ def evaluate_escalation(
     Evaluate whether a ticket requires mandatory
     human escalation.
 
-    Rules are deterministic and auditable.
+    Rules are deterministic, auditable, and share the
+    unified security incident and critical outage detection policies.
     """
 
     if not isinstance(email, str) or not email.strip():
         raise ValueError("Ticket text must not be empty.")
 
-    text = email.lower()
-
-    for reason, patterns in ESCALATION_RULES.items():
-        for pattern in patterns:
-            if re.search(pattern, text):
-                return {
-                    "requires_escalation": True,
-                    "reason": reason,
-                    "matched_rule": pattern,
-                }
-
-    # High urgency is a conservative escalation signal.
-    if urgency == "high":
+    # 1. Active security incidents and fraud mandatory escalation.
+    sec_eval = detect_security_incident(email)
+    if sec_eval["is_incident"]:
         return {
             "requires_escalation": True,
-            "reason": "high_urgency",
-            "matched_rule": "urgency == high",
+            "reason": sec_eval["incident_type"],
+            "matched_rule": sec_eval["matched_pattern"],
         }
 
+    # 2. Critical outage checks (shared contextual policy).
+    outage_eval = detect_critical_outage(email)
+    if outage_eval["is_critical_outage"]:
+        return {
+            "requires_escalation": True,
+            "reason": "critical_outage",
+            "matched_rule": outage_eval["matched_rule"],
+        }
+
+    # Generic high urgency is no longer an escalation trigger.
+    # Urgency determines scheduling priority in the queue, not specialist escalation.
     return {
         "requires_escalation": False,
         "reason": None,
